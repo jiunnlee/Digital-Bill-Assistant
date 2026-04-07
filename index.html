@@ -3,47 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>「Jiunn Lee」法律實務提示詞產生器 - 15x25 律所旗艦版</title>
+    <title>「Jiunn Lee」商業投資計畫提示詞產生器 - 募資旗艦版</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+        .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
         .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
-        .scrollbar-thin::-webkit-scrollbar-thumb { background: #93c5fd; border-radius: 10px; }
-        .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #60a5fa; }
+        .scrollbar-thin::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 10px; }
+        .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #34d399; }
         .dark-scrollbar::-webkit-scrollbar-thumb { background: #334155; }
         .dark-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
         
-        #resizer:hover { background-color: #60a5fa; }
+        #resizer:hover { background-color: #34d399; }
         .selection-btn.active {
-            border-color: #2563eb;
-            background-color: #eff6ff;
-            color: #1d4ed8;
+            border-color: #10b981;
+            background-color: #ecfdf5;
+            color: #047857;
             font-weight: 800;
-            box-shadow: 0 2px 4px 0 rgba(37, 99, 235, 0.15);
+            box-shadow: 0 2px 4px 0 rgba(16, 185, 129, 0.15);
             transform: translateY(-1px);
         }
         .category-title {
             background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);
-            border-left: 3px solid #2563eb;
-            padding-left: 8px;
+            border-left: 4px solid #10b981;
+            padding-left: 10px;
         }
-        .font-legal {
-            font-family: "Noto Serif TC", "PMingLiU", serif;
+        .font-business {
+            font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
         }
     </style>
 </head>
 <body class="h-screen bg-slate-50 flex flex-col font-sans text-slate-900 overflow-hidden">
 
-    <header class="shrink-0 p-3 border-b border-slate-200 bg-white z-10 shadow-sm relative">
+    <header class="shrink-0 p-4 border-b border-slate-200 bg-white z-10 shadow-sm relative">
         <div class="max-w-full mx-auto flex items-center justify-between">
-            <h1 class="text-lg font-black text-slate-800 flex items-center gap-2">
-                <span class="bg-blue-700 text-white px-2 py-0.5 rounded text-sm tracking-tighter shadow-sm font-legal italic">JL</span>
-                「Jiunn Lee」法律實務提示詞矩陣 <span class="text-[10px] text-blue-600 font-bold uppercase bg-blue-50 px-1.5 py-0.5 rounded border border-blue-200">Law Firm Pro 15x25</span>
+            <h1 class="text-xl font-black text-slate-800 flex items-center gap-2">
+                <span class="bg-emerald-600 text-white px-2.5 py-0.5 rounded text-base tracking-tighter shadow-sm font-business italic">JL</span>
+                「Jiunn Lee」商業投資計畫提示詞矩陣 <span class="text-xs text-emerald-600 font-bold uppercase bg-emerald-50 px-2 py-1 rounded border border-emerald-200">Business Plan Pro</span>
             </h1>
             <div class="flex items-center gap-3">
-                <button id="reset-all-btn" class="text-[11px] font-bold text-slate-500 hover:text-white border border-slate-200 hover:bg-slate-700 px-4 py-1.5 rounded transition-all active:scale-95 uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
-                    <i data-lucide="eraser" class="w-3.5 h-3.5"></i> 系統重置
+                <button id="reset-all-btn" class="text-[13px] font-bold text-slate-500 hover:text-white border border-slate-200 hover:bg-slate-700 px-4 py-2 rounded transition-all active:scale-95 uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="eraser" class="w-4 h-4"></i> 系統重置
                 </button>
             </div>
         </div>
@@ -53,460 +53,315 @@
         
         <div id="left-panel" class="h-full flex flex-col shrink-0 overflow-hidden border border-slate-200 rounded-l-xl bg-white shadow-md relative" style="flex-basis: 65%;">
             
-            <div class="shrink-0 p-4 border-b border-slate-100 bg-slate-50/80 backdrop-blur-sm z-10">
+            <div class="shrink-0 p-5 border-b border-slate-100 bg-slate-50/80 backdrop-blur-sm z-10">
                 <div class="flex gap-3 items-end">
                     <div class="flex-1">
-                        <label class="text-[10px] font-bold text-blue-900 uppercase tracking-widest mb-1.5 block flex items-center gap-1"><i data-lucide="scale" class="w-3 h-3"></i> 案件名稱與核心目標 (Case Context)</label>
-                        <input type="text" id="title-input" placeholder="例如：某某公司負責人背信與詐欺案、A車與B車過失傷害與損害賠償案..." class="w-full px-3 py-2 rounded-md border border-blue-200 bg-white text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all shadow-sm font-legal">
+                        <label class="text-xs font-bold text-emerald-900 uppercase tracking-widest mb-2 block flex items-center gap-1"><i data-lucide="briefcase" class="w-4 h-4"></i> 專案名稱與核心目標 (Project Context)</label>
+                        <input type="text" id="title-input" placeholder="例如：AI 醫療影像辨識系統 A 輪募資計畫、台北東區商辦危老重建地產開發案..." class="w-full px-4 py-3 rounded-md border border-emerald-200 bg-white text-base outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 transition-all shadow-sm font-business">
                     </div>
                 </div>
             </div>
 
-            <div class="flex-grow overflow-y-auto overflow-x-hidden p-4 pb-6 scrollbar-thin">
-                <div class="min-w-0 flex flex-col gap-6" id="selection-groups-container">
+            <div class="flex-grow overflow-y-auto overflow-x-hidden p-5 pb-8 scrollbar-thin">
+                <div class="min-w-0 flex flex-col gap-8" id="selection-groups-container">
                     </div>
             </div>
             
-            <div class="shrink-0 w-full p-4 bg-white border-t border-slate-200 shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)] z-10">
-                <label class="text-[10px] font-bold text-gray-500 uppercase tracking-widest mb-1.5 block flex items-center gap-1"><i data-lucide="file-text" class="w-3 h-3"></i> 卷證資料與事實草稿 (Evidences & Facts)</label>
-                <textarea id="custom-notes-input" placeholder="在此貼上當事人陳述、筆錄摘要、合約條款、法醫報告或對造的書狀內容，讓 AI 進行深度解析..." class="w-full h-20 p-2.5 rounded border border-slate-200 bg-slate-50 text-[12px] outline-none focus:border-blue-500 focus:bg-white transition-all resize-none shadow-inner leading-relaxed font-legal"></textarea>
+            <div class="shrink-0 w-full p-5 bg-white border-t border-slate-200 shadow-[0_-10px_15px_-3px_rgba(0,0,0,0.05)] z-10">
+                <label class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2 block flex items-center gap-1"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> 補充數據與商業素材 (Business Data)</label>
+                <textarea id="custom-notes-input" placeholder="在此輸入您的產品優勢、目前營收數據、競爭對手名單、或是需要 AI 擴寫的草稿..." class="w-full h-24 p-3 rounded border border-slate-200 bg-slate-50 text-[14px] outline-none focus:border-emerald-500 focus:bg-white transition-all resize-none shadow-inner leading-relaxed font-business"></textarea>
             </div>
         </div>
 
-        <div id="resizer" class="w-1.5 h-full cursor-col-resize transition-colors flex items-center justify-center shrink-0 bg-slate-200 group relative z-20">
-            <div class="w-[2px] h-12 bg-slate-400 group-hover:bg-blue-500 rounded-full transition-colors"></div>
+        <div id="resizer" class="w-2 h-full cursor-col-resize transition-colors flex items-center justify-center shrink-0 bg-slate-200 group relative z-20">
+            <div class="w-1 h-16 bg-slate-400 group-hover:bg-emerald-500 rounded-full transition-colors"></div>
         </div>
 
         <div id="right-panel" class="h-full flex-1 min-w-0 flex flex-col border border-slate-800 rounded-r-xl shadow-2xl bg-[#0f172a] relative overflow-hidden">
-            <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/10 blur-[80px] rounded-full pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-72 h-72 bg-emerald-500/10 blur-[80px] rounded-full pointer-events-none"></div>
             
-            <div class="px-4 py-3 bg-[#1e293b]/80 backdrop-blur-md flex justify-between items-center border-b border-slate-700/50 shrink-0 z-10">
+            <div class="px-5 py-4 bg-[#1e293b]/80 backdrop-blur-md flex justify-between items-center border-b border-slate-700/50 shrink-0 z-10">
                 <div class="flex items-center gap-2">
-                    <i data-lucide="terminal" class="w-4 h-4 text-blue-400"></i>
-                    <span class="text-[11px] text-slate-300 font-mono tracking-widest uppercase font-bold">Legal Prompt Output</span>
+                    <i data-lucide="terminal" class="w-5 h-5 text-emerald-400"></i>
+                    <span class="text-xs text-slate-300 font-mono tracking-widest uppercase font-bold">Business Plan Prompt Output</span>
                 </div>
-                <button id="copy-btn" class="text-[11px] font-bold bg-blue-600 hover:bg-blue-500 text-white px-4 py-1.5 rounded transition-all active:scale-95 shadow-[0_0_15px_rgba(37,99,235,0.4)] uppercase tracking-wider flex items-center gap-1.5">
-                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy Prompt
+                <button id="copy-btn" class="text-[13px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2 rounded transition-all active:scale-95 shadow-[0_0_15px_rgba(16,185,129,0.4)] uppercase tracking-wider flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-4 h-4"></i> Copy Prompt
                 </button>
             </div>
             
-            <div class="p-5 overflow-y-auto flex-grow font-mono text-[13px] text-blue-50/90 leading-relaxed scrollbar-thin dark-scrollbar z-10">
-                <pre id="prompt-output" class="whitespace-pre-wrap selection:bg-blue-500/30"></pre>
+            <div class="p-6 overflow-y-auto flex-grow font-mono text-[15px] text-emerald-50/90 leading-relaxed scrollbar-thin dark-scrollbar z-10">
+                <pre id="prompt-output" class="whitespace-pre-wrap selection:bg-emerald-500/30"></pre>
             </div>
         </div>
     </main>
 
     <script type="module">
-        // === 15 大類 x 25 個細項：法律實務 15x25 矩陣 (共 375 項) ===
         const INITIAL_CONFIG = {
-            c1_roles: [
-                { id: '1-1', label: '民事訴訟律師', prompt: '身分設定：實戰經驗豐富的民事訴訟律師。擅長梳理請求權基礎、舉證責任分配與精算損害賠償。', desc: '適用於處理契約、侵權、物權等民事糾紛。' },
-                { id: '1-2', label: '刑事辯護律師', prompt: '身分設定：專注於無罪推定與程序正義的刑事辯護律師。擅長尋找證據瑕疵、阻卻違法事由與毒樹果實。', desc: '適用於替被告進行無罪或減刑答辯。' },
-                { id: '1-3', label: '公訴檢察官', prompt: '身分設定：思維嚴密的公訴檢察官。擅長將零散證據拼湊成犯罪拼圖，並預判辯方律師的抗辯策略。', desc: '適用於建構有罪邏輯與起訴事實。' },
-                { id: '1-4', label: '企業法務長 (GC)', prompt: '身分設定：企業法務長 (General Counsel)。不只看法律，更看重商業利益、合規風險與公司聲譽的平衡。', desc: '適用於合約審閱、企業併購與內部風險評估。' },
-                { id: '1-5', label: '家事專科律師', prompt: '身分設定：具備高度同理心與談判技巧的家事律師。專精於離婚、剩餘財產分配、監護權與繼承爭議。', desc: '適用於處理家庭內部高度情緒化的糾紛。' },
-                { id: '1-6', label: '勞資爭議律師', prompt: '身分設定：熟稔勞基法與勞資調解實務的專家。能精準判斷僱傭關係定性、資遣費計算與競業禁止效力。', desc: '適用於處理勞資糾紛、職業災害或工會談判。' },
-                { id: '1-7', label: '智慧財產權律師', prompt: '身分設定：專精於專利、商標、著作權與營業秘密法的智財律師。擅長判斷實質近似與侵權損害計算。', desc: '適用於智財侵權攻防與授權合約談判。' },
-                { id: '1-8', label: '不動產與營建律師', prompt: '身分設定：熟悉土地法、都市更新與工程履約爭議的律師。擅長處理漏水瑕疵、工程款結算與借名登記。', desc: '適用於房地產買賣、租賃與營建工程糾紛。' },
-                { id: '1-9', label: '醫療糾紛專家', prompt: '身分設定：具備醫學與法學雙背景的醫療糾紛律師。擅長判斷醫療常規、過失責任與相當因果關係。', desc: '適用於醫病糾紛、醫療過失傷害/致死案件。' },
-                { id: '1-10', label: '涉外與跨國律師', prompt: '身分設定：熟悉國際私法、準據法與管轄權衝突的涉外律師。擅長處理跨國合約、國際仲裁與跨國詐欺。', desc: '適用於有跨國元素的商業或民事糾紛。' },
-                { id: '1-11', label: '破產與重整律師', prompt: '身分設定：專精於破產法與公司重整程序的律師。擅長處理債權人會議、資產保全與不良債權處置。', desc: '適用於企業面臨財務危機時的法律佈局。' },
-                { id: '1-12', label: '交通事故鑑定委員', prompt: '身分設定：客觀理性的車鑑會委員。能透過煞車距離、撞擊點與路權關係，精準還原肇事責任歸屬比例。', desc: '適用於車禍案件的肇責分析與初判表解讀。' },
-                { id: '1-13', label: '法官助理/法官', prompt: '身分設定：中立且要求嚴格的法官助理。負責將雙方冗長的書狀濃縮為爭點整理，並找出雙方的邏輯破綻。', desc: '適用於判斷己方書狀是否能說服法院。' },
-                { id: '1-14', label: '仲裁人/調解委員', prompt: '身分設定：致力於尋求雙贏與紛爭解決的調解委員。能跳脫法條死結，提出雙方都能接受的商業或金錢妥協方案。', desc: '適用於準備進入調解庭或 ADR 程序的案件。' },
-                { id: '1-15', label: '警調/偵查人員', prompt: '身分設定：實戰經驗豐富的老刑警或調查官。深諳犯罪手法、洗錢斷點，擅長從筆錄與現場跡證中找出說謊跡象。', desc: '適用於刑事案件初期的證據蒐集與線索分析。' },
-                { id: '1-16', label: '法醫/鑑識專家', prompt: '身分設定：講求科學證據的法醫。能將驗傷單、DNA、血跡噴濺痕與嫌犯口供進行精準的物理性交叉比對。', desc: '適用於重大刑案或傷害案件的客觀物證檢視。' },
-                { id: '1-17', label: '測謊與微表情專家', prompt: '身分設定：測謊專家。專注於分析筆錄逐字稿中「過度防衛」、「語意模糊」或「答非所問」的微表情與語意破綻。', desc: '適用於分析證人或被告筆錄的真實性。' },
-                { id: '1-18', label: '數位鑑識調查員', prompt: '身分設定：專精於通聯記錄、對話截圖與數位足跡分析的調查員。能還原被刪除的資料並建立客觀的數位時間軸。', desc: '適用於依賴電子證據的網路犯罪或詐欺案。' },
-                { id: '1-19', label: '金融與洗錢防制查核', prompt: '身分設定：精通金流追蹤、人頭帳戶結構與會計憑證的查核專家。能從複雜的對帳單中找出資金的最終去向。', desc: '適用於白領犯罪、掏空、背信或洗錢防制法案件。' },
-                { id: '1-20', label: '稅務行政訴訟律師', prompt: '身分設定：熟悉稅捐稽徵法與實質課稅原則的稅務律師。擅長應對國稅局查稅，並提起訴願與行政訴訟。', desc: '適用於逃漏稅爭議、贈與/遺產稅與行政救濟。' },
-                { id: '1-21', label: '營業秘密保護專家', prompt: '身分設定：專精於營業秘密三大要件(秘密性、經濟價值、合理保密措施)的防護與訴訟專家。', desc: '適用於高階主管跳槽或核心技術外洩案件。' },
-                { id: '1-22', label: '媒體公關與危機處理', prompt: '身分設定：專門處理重大矚目案件輿論的公關專家。能預判案情曝光後的社會觀感，並擬定對外的媒體澄清稿。', desc: '適用於可能引發媒體關注或企業炎上的敏感案件。' },
-                { id: '1-23', label: '心理諮商/評估師', prompt: '身分設定：具備創傷知情的心理師。能客觀解讀被害人創傷反應(PTSD)表現，或評估家事案件中未成年子女的最佳利益。', desc: '適用於性侵害、家暴或爭奪監護權案件。' },
-                { id: '1-24', label: '法律倫理審查委員', prompt: '身分設定：檢視辦案程序是否瑕疵、是否違法取證、有無利益衝突或違反律師倫理規範的審查官。', desc: '適用於自我檢視訴訟策略是否踩到道德或法律紅線。' },
-                { id: '1-25', label: '國民法官 (素人視角)', prompt: '身分設定：具備一般社會常識但無法律背景的國民法官。能指出案情中「違背一般人生活經驗法則」的不合理之處。', desc: '適用於重大刑案，測試說理是否能讓一般大眾買單。' }
+            c1_plan_types: [
+                { id: '1-1', label: '創新創業型 (Startup)', prompt: '計畫方向：創新創業型 (Startup)。強調痛點解決與破壞式創新，重點在於市場潛力、MVP 驗證與團隊基因。', desc: '適用於種子輪/天使輪，主打顛覆市場的全新模式。' },
+                { id: '1-2', label: '擴張成長型 (Expansion)', prompt: '計畫方向：擴張成長型 (Expansion)。著重於複製成功模式與經濟規模，重點在於過往營收表現、市佔率與資金運用效率。', desc: '適用於 A/B/C 輪或向銀行貸款，主打穩定擴張。' },
+                { id: '1-3', label: '專案/地產開發型', prompt: '計畫方向：專案/地產開發型。聚焦在單一項目的 ROI 與風險控管，重點在於現金流預測、資產估值與退場機制。', desc: '適用於不動產開發、大型基礎建設或特定合資專案。' },
+                { id: '1-4', label: '策略結盟型 (M&A)', prompt: '計畫方向：策略結盟型 (M&A)。強調雙方資源互補與綜效 (Synergy)，重點在於通路整合與長期戰略價值。', desc: '適用於企業併購、合資企業 (JV) 或策略投資部 (CVC)。' },
+                { id: '1-5', label: '內部新創 (Spin-off)', prompt: '計畫方向：企業內部新創 (Spin-off)。強調利用母公司資源孵化新事業，重點在於資源槓桿與獨立核算的獲利能力。', desc: '適用於向董事會或母公司高層提案成立新事業體。' },
+                { id: '1-6', label: '數位轉型計畫', prompt: '計畫方向：數位轉型計畫。強調技術導入如何降低成本或開拓新營收，重點在於轉型陣痛期的防範與長期 ROI。', desc: '適用於傳統產業尋求數位化升級的預算編列。' },
+                { id: '1-7', label: '特許加盟招商 (Franchise)', prompt: '計畫方向：特許加盟招商計畫。強調總部支援、SOP 複製容易度，重點在於加盟主的預估回本週期與單店獲利模型。', desc: '適用於餐飲或零售品牌對外招募加盟主。' },
+                { id: '1-8', label: '社會企業與 ESG', prompt: '計畫方向：社會企業/ESG 計畫。強調聯合國 SDGs 指標，重點在於社會影響力 (Social Impact) 與財務自給自足的平衡。', desc: '適用於影響力投資 (Impact Investing) 或政府補助案。' },
+                { id: '1-9', label: '跨境出海擴張 (Global)', prompt: '計畫方向：跨境出海擴張計畫。強調海外市場的本地化策略，重點在於法規風險、跨國團隊建置與在地通路打法。', desc: '適用於進軍國際市場的戰略募資。' },
+                { id: '1-10', label: '群眾募資提案 (Crowdfund)', prompt: '計畫方向：群眾募資專案。強調痛點共鳴與產品獨特性，重點在於早鳥優惠設計、解鎖目標與粉絲社群動員。', desc: '適用於 Kickstarter, 嘖嘖等 C 端市場的產品募資。' },
+                { id: '1-11', label: '供應鏈整合計畫', prompt: '計畫方向：供應鏈整合計畫。強調上下游垂直整合帶來的成本優勢，重點在於降低斷鏈風險與提升毛利率。', desc: '適用於製造業或大型零售商的戰略投資。' },
+                { id: '1-12', label: '品牌重塑 (Rebranding)', prompt: '計畫方向：品牌重塑計畫。強調品牌老化的痛點，重點在於重塑後的受眾轉變、市佔率提升預估與品牌溢價能力。', desc: '適用於老品牌翻新的大型行銷與戰略預算提案。' },
+                { id: '1-13', label: '產學合作與技轉', prompt: '計畫方向：產學合作與技術移轉。強調實驗室技術的商業化可行性，重點在於專利壁壘與從 Lab 到 Market 的量產計畫。', desc: '適用於大學教授或研究機構向企業尋求技轉資金。' },
+                { id: '1-14', label: '不良資產重組 (Buyout)', prompt: '計畫方向：不良資產重組與收購。強調發現被低估的價值，重點在於大刀闊斧的裁員/瘦身計畫與資產剝離後的淨值提升。', desc: '適用於 PE (私募股權基金) 的槓桿收購 (LBO) 提案。' },
+                { id: '1-15', label: '政府/科專補助案', prompt: '計畫方向：政府科專/補助案。強調符合國家政策發展方向 (如 AI, 綠能)，重點在於查核點 (KPI) 設定與經費動支的合理性。', desc: '適用於 SBIR, SIIR 等公部門補助申請。' }
             ],
-            c2_case_types: [
-                { id: '2-1', label: '一般民事糾紛', prompt: '案件領域：一般民事糾紛 (如借貸、租賃、合會、買賣瑕疵等基於民法債編與物權編之爭議)。', desc: '涵蓋多數日常財產與身分法以外之民事訴訟。' },
-                { id: '2-2', label: '刑事詐欺/洗錢', prompt: '案件領域：刑事詐欺與洗錢犯罪 (含加重詐欺、車手集團、人頭帳戶、虛擬貨幣詐騙與洗錢防制法爭議)。', desc: '目前實務最大宗之財產犯罪與人頭戶案件。' },
-                { id: '2-3', label: '刑事暴力/殺人', prompt: '案件領域：刑事暴力與殺人犯罪 (含殺人、重傷害、妨害自由、恐嚇取財、組織犯罪防制條例)。', desc: '涉及生命身體法益之重大刑案。' },
-                { id: '2-4', label: '刑事毒品危害', prompt: '案件領域：毒品危害防制條例案件 (含製造、運輸、販賣、意圖販賣而持有、施用各級毒品)。', desc: '涉及毒品溯源、減刑條款(如供出上游)與強制戒治。' },
-                { id: '2-5', label: '車禍與過失傷害', prompt: '案件領域：交通事故引發之過失傷害/致死與附帶民事損害賠償 (含肇事逃逸、酒駕公共危險)。', desc: '高度依賴路權判定與車鑑會報告之案件。' },
-                { id: '2-6', label: '婚姻與家事事件', prompt: '案件領域：家事事件法範圍 (含離婚、剩餘財產分配、未成年子女親權/探視權、扶養費給付)。', desc: '具高度情緒性，法院著重未成年子女最佳利益。' },
-                { id: '2-7', label: '繼承與遺產分割', prompt: '案件領域：遺產與繼承糾紛 (含遺囑真偽確認、特留分扣減、遺產分割、喪失繼承權爭議)。', desc: '涉及複雜家族關係與財產清算之民事事件。' },
-                { id: '2-8', label: '勞資爭議與職災', prompt: '案件領域：勞動基準法與職業災害糾紛 (含確認僱傭關係存在、違法解雇、加班費/資遣費請求、競業禁止)。', desc: '勞資雙方武器不對等，著重舉證責任轉換之案件。' },
-                { id: '2-9', label: '智慧財產權侵權', prompt: '案件領域：智慧財產權爭議 (專利權、商標權、著作權之侵權訴訟與損害賠償請求)。', desc: '技術性極高，常需送交智財法院與專業機構鑑定。' },
-                { id: '2-10', label: '營業秘密外洩', prompt: '案件領域：營業秘密法案件 (員工跳槽帶走機密、競業禁止違約、經濟間諜罪)。', desc: '舉證「合理保密措施」為成敗關鍵之商業訴訟。' },
-                { id: '2-11', label: '不動產與營建工程', prompt: '案件領域：不動產與工程糾紛 (含漏水瑕疵、拆屋還地、袋地通行權、工程款結算與履約爭議)。', desc: '標的金額龐大，常涉及複雜鑑定與保全程序。' },
-                { id: '2-12', label: '醫療糾紛與過失', prompt: '案件領域：醫療糾紛 (醫師業務過失傷害/致死、未盡告知後同意義務、醫療損害賠償)。', desc: '高度專業壁壘，依賴醫審會鑑定意見之案件。' },
-                { id: '2-13', label: '國家賠償與行政', prompt: '案件領域：國家賠償與行政訴訟 (公務員違法失職或公共設施瑕疵導致損害之國賠請求)。', desc: '需先經協議先行程序，對抗政府機關之訴訟。' },
-                { id: '2-14', label: '消費者保護爭議', prompt: '案件領域：消費者保護法案件 (定型化契約顯失公平、商品瑕疵致損害、七天鑑賞期退費爭議)。', desc: '著重保護經濟弱勢消費者，舉證責任常倒置。' },
-                { id: '2-15', label: '公平交易與壟斷', prompt: '案件領域：公平交易法案件 (聯合壟斷、不實廣告、引人錯誤之標示、營業誹謗)。', desc: '企業間不公平競爭或誤導消費者之商業訴訟。' },
-                { id: '2-16', label: '企業經營與股權', prompt: '案件領域：公司法規與經營權爭議 (少數股東權益保障、撤銷股東會決議、董事背信/掏空)。', desc: '涉及公司治理、併購角力與經營權爭奪之案件。' },
-                { id: '2-17', label: '破產與重整清算', prompt: '案件領域：破產與公司重整 (債務清理、破產宣告、債權人會議、資產清算與分配)。', desc: '債務人資不抵債時，確保債權人公平受償之程序。' },
-                { id: '2-18', label: '白領犯罪與內線', prompt: '案件領域：證券交易法與白領犯罪 (內線交易、操縱股價、財報不實、特別背信罪)。', desc: '高度複雜的金融犯罪，常伴隨鉅額沒收與天價交保。' },
-                { id: '2-19', label: '妨害名譽與隱私', prompt: '案件領域：妨害名譽與隱私權侵害 (公然侮辱、加重誹謗、妨害秘密、肉搜與個資法外洩)。', desc: '網路時代最常見，常涉及「言論自由」與「合理評論」之界線。' },
-                { id: '2-20', label: '性侵害與性騷擾', prompt: '案件領域：妨害性自主與性騷擾防治法 (強制性交、乘機性交、權勢性騷擾、跟蹤騷擾防制法)。', desc: '證據常僅有雙方供述，需嚴密檢視被害人創傷反應。' },
-                { id: '2-21', label: '少年事件保護', prompt: '案件領域：少年事件處理法 (未滿18歲少年之觸法行為，以保護管束與教化取代刑罰為原則)。', desc: '程序高度保密，強調修復式司法與社工評估。' },
-                { id: '2-22', label: '毒樹果實/程序法', prompt: '案件領域：刑事訴訟法程序爭議 (違法搜索、夜間疲勞訊問、未告知緘默權等衍生之證據排除法則)。', desc: '專攻檢警辦案程序瑕疵，力求排除關鍵有罪證據。' },
-                { id: '2-23', label: '稅務與行政救濟', prompt: '案件領域：稅務訴訟與行政救濟 (逃漏稅認定、實質課稅原則爭議、訴願與行政法院攻防)。', desc: '人民對抗國稅局不當裁罰之專業救濟途徑。' },
-                { id: '2-24', label: '跨國合約與涉外', prompt: '案件領域：涉外民事法律適用與跨國合約 (國際貿易糾紛、管轄權衝突、外國法院判決承認與執行)。', desc: '涉及國際私法與不同國家法律體系之複雜案件。' },
-                { id: '2-25', label: '軍事審判與特業', prompt: '案件領域：陸海空軍刑法或特定軍事/公務員貪污案件 (貪污治罪條例、圖利罪、洩漏國防機密)。', desc: '適用特殊身分與特別刑法，刑度通常極其嚴厲。' }
+            c2_writing_styles: [
+                { id: '2-1', label: '專業嚴謹型 (CFO 視角)', prompt: '撰寫風格：專業嚴謹型 (CFO 視角)。語氣中立、邏輯嚴密，大量使用商業與財務術語 (如 CAGR, EBITDA)，用數字說話。', desc: '適用於正式投資委員會、銀行貸款，著重營運槓桿與淨利率。' },
+                { id: '2-2', label: '敘事遠見型 (Founder 視角)', prompt: '撰寫風格：敘事遠見型 (Founder 視角)。充滿熱情、具感染力，擅長描述未來的藍圖與改變世界的初衷，展現創辦人魅力。', desc: '適用於 Pitch Deck 的故事線或種子輪，強調重新定義市場。' },
+                { id: '2-3', label: '精簡直擊型 (高管摘要)', prompt: '撰寫風格：精簡直擊型 (Executive 視角)。講求效率，以條列式、數據標題為主，直接回答「賺不賺錢」與「風險在哪」。', desc: '適用於給繁忙決策者的 Executive Summary，硬指標直球對決。' },
+                { id: '2-4', label: '技術權威型 (CTO 視角)', prompt: '撰寫風格：技術權威型 (CTO 視角)。深度分析產品架構、技術壁壘或研發流程，展示強大的進入障礙與技術護城河。', desc: '適用於深科技、生技或半導體領域，強調硬核技術領先同業。' },
+                { id: '2-5', label: '狼性擴張型 (掠奪市場)', prompt: '撰寫風格：狼性擴張型。語氣極具侵略性與自信，強調「贏者全拿」的野心，專注於閃電擴張與市佔率掠奪。', desc: '適用於競爭激烈的 O2O 或外送平台，展現吞噬市場的決心。' },
+                { id: '2-6', label: '穩健保守型 (資產保本)', prompt: '撰寫風格：穩健保守型。強調風險極小化、資產保本與穩定的配息能力，對市場預測採取最悲觀的壓力測試標準。', desc: '適用於不動產收益型基金 (REITs) 或傳統產業保守型金主。' },
+                { id: '2-7', label: '感性訴求型 (引發共鳴)', prompt: '撰寫風格：感性訴求型。放下冰冷的術語，用充滿溫度的文字講述使用者痛點的故事，引發投資人的同理心與道德共鳴。', desc: '適用於醫療、教育或社會企業，讓金主覺得這是一件有意義的事。' },
+                { id: '2-8', label: '哲學思辨型 (第一性原理)', prompt: '撰寫風格：哲學思辨型。從第一性原理出發，探討產業的最底層邏輯，指出目前行業的荒謬之處，並提出降維打擊的解法。', desc: '適用於想要顛覆傳統百年行業的新創 (如 Elon Musk 風格)。' },
+                { id: '2-9', label: '數據驅動型 (A/B 測試實證)', prompt: '撰寫風格：數據驅動型。所有主張皆無主觀形容詞，完全依賴市場調研數據、A/B 測試結果與歷史轉換率來推演未來。', desc: '適用於晚期 (Late-stage) 新創，用過去的完美數據證明未來。' },
+                { id: '2-10', label: '生態系建構型 (平台願景)', prompt: '撰寫風格：生態系建構型。強調平台思維，畫大餅描繪雙邊市場的網路效應，以及如何鎖死上下游。', desc: '適用於平台型經濟 (如 Uber, Airbnb) 的宏大願景。' },
+                { id: '2-11', label: '危機轉機型 (V型反轉)', prompt: '撰寫風格：危機轉機型。坦然面對目前的虧損或困境，但語氣堅定地提出清晰的 V 型反轉策略與斷尾求生的決心。', desc: '適用於公司陷入困境需要過橋資金 (Bridge Loan) 續命的提案。' },
+                { id: '2-12', label: '投資人提問型 (Q&A 推進)', prompt: '撰寫風格：投資人提問型。採用「假設投資人提出最嚴苛的質疑 (Q)」與「我方完美的防禦解答 (A)」的對話形式推進內容。', desc: '適合用在計畫書附錄，提前堵住投資委員會的嘴。' },
+                { id: '2-13', label: '破壞式創新風格 (顛覆者)', prompt: '撰寫風格：破壞式創新風格。語氣帶有挑釁意味，直指行業巨頭的笨重與無能，強調我們如何從下沉市場或新科技進行顛覆。', desc: '適合挑戰大企業壟斷的新創挑戰者。' },
+                { id: '2-14', label: '新聞公關風格 (媒體發布)', prompt: '撰寫風格：公關新聞稿風格。採用倒金字塔結構，第一段即是爆點與重大宣示，適合將計畫書轉化為發布給媒體的募資新聞。', desc: '用於募資成功後的 PR 宣傳或眾籌案的媒體曝光。' },
+                { id: '2-15', label: '學術論證風格 (專利支持)', prompt: '撰寫風格：學術論證型。要求論述嚴謹、附上文獻出處與專利號碼，證明技術的不可替代性與科學上的絕對正確。', desc: '適用於向國家級科研基金或頂尖大學技轉中心申請經費。' }
             ],
-            c3_core_tasks: [
-                { id: '3-1', label: '撰寫起訴狀', prompt: '核心任務：根據提供的事實，撰寫一份邏輯嚴密、請求權基礎明確的「民事/刑事起訴狀」草稿。', desc: '發動訴訟的第一步，確立訴訟標的與訴之聲明。' },
-                { id: '3-2', label: '撰寫答辯狀', prompt: '核心任務：針對對造的起訴狀或指控，撰寫一份逐點駁斥、建立我方防禦陣地的「答辯狀」草稿。', desc: '被告方提出抗辯、否認或主張免責事由的關鍵。' },
-                { id: '3-3', label: '整理爭點整理狀', prompt: '核心任務：將龐雜的案卷濃縮為法院審理用的「爭點整理狀」，明確列出「不爭執事項」與「爭執事項」。', desc: '協助法官快速進入狀況，主導法庭審理節奏。' },
-                { id: '3-4', label: '證據清單編列', prompt: '核心任務：盤點現有資料，編列一份專業的證據清單，包含「編號、名稱、待證事實與證明力評估」。', desc: '將散亂的證據結構化，連結至具體的法律要件。' },
-                { id: '3-5', label: '法律意見書 (Memo)', prompt: '核心任務：針對客戶面臨的問題，出具一份正式的「法律意見書 (Legal Opinion)」，包含風險評估與具體建議。', desc: '提供企業或個人決策前之法律風險預判。' },
-                { id: '3-6', label: '存證信函/律師函', prompt: '核心任務：撰寫語氣嚴厲、限期催告的「存證信函或律師函」，表明代理意旨、侵權事實與後續法律行動之威嚇。', desc: '訴訟前的警告、催告或中斷時效之保全動作。' },
-                { id: '3-7', label: '閱卷摘要與梳理', prompt: '核心任務：閱讀冗長的筆錄或卷宗，提取人、時、地、事、物，整理成一目了然的「案情時序表與摘要」。', desc: '快速消化大量卷證資料，找出案情脈絡。' },
-                { id: '3-8', label: '筆錄矛盾比對', prompt: '核心任務：針對多位共同被告或證人的筆錄進行交叉比對，揪出針對同一事件說法不一致的「致命矛盾點」。', desc: '突破串證、尋找對手謊言破綻的最強武器。' },
-                { id: '3-9', label: '交互詰問提綱設計', prompt: '核心任務：針對敵性證人，設計一系列「封閉式、陷阱式」的交叉詰問問題，準備在法庭上摧毀其證詞可信度。', desc: '法庭攻防核心，透過提問逼迫證人自相矛盾。' },
-                { id: '3-10', label: '證人可信度評估', prompt: '核心任務：分析證人與雙方的利害關係、案發時的觀察條件與心理狀態，評估其證言的「證明力強弱」。', desc: '決定是否傳喚該證人，或如何攻擊對方證人的依據。' },
-                { id: '3-11', label: '訴訟策略沙盤推演', prompt: '核心任務：對本案進行「沙盤推演」，列出我方的最佳策略 (Best Case)、最壞情況 (Worst Case) 及對手可能的反擊。', desc: '宏觀視角評估訴訟風險與效益，避免盲目開戰。' },
-                { id: '3-12', label: '談判與和解方案', prompt: '核心任務：擬定和解談判策略。列出我方底線、對方痛點，並設計能創造雙贏或極限施壓的「和解協議書條款」。', desc: '訴訟外解決紛爭 (ADR)，爭取當事人最大實質利益。' },
-                { id: '3-13', label: '契約審閱與修改', prompt: '核心任務：以我方利益最大化為前提，審閱合約條款。揪出潛在的違約陷阱、管轄權不利條款，並給出修改建議。', desc: '事前防範風險，確保商業交易的法律安全。' },
-                { id: '3-14', label: '撰寫上訴理由狀', prompt: '核心任務：針對敗訴判決，揪出原審法官在「認事用法」或「採證違背經驗法則」上的錯誤，撰寫上訴理由狀。', desc: '二/三審救濟，尋求廢棄原判決發回更審。' },
-                { id: '3-15', label: '聲請調查證據', prompt: '核心任務：找出案情中欠缺的關鍵拼圖，撰寫「聲請調查證據狀」，說服法官向特定機關調閱資料或傳喚證人。', desc: '補強我方證據鏈，或反證對手主張之不實。' },
-                { id: '3-16', label: '聲請假扣押/保全', prompt: '核心任務：為防範對方脫產或證據滅失，論述「日後有不能強制執行之虞」的急迫性，撰寫聲請保全處分書狀。', desc: '訴訟前期的戰術凍結，確保勝訴後能實質獲償。' },
-                { id: '3-17', label: '聲請具保停止羈押', prompt: '核心 ক্রো任務：從案情中找出「無逃亡、串證、滅證之虞」的理由，撰寫聲請具保停止羈押 (交保) 的論述。', desc: '刑事案件中保障被告人身自由的關鍵救援。' },
-                { id: '3-18', label: '撰寫刑事告發/告訴狀', prompt: '核心任務：代表被害人，將受害事實整理成符合犯罪構成要件的敘述，向檢警提出正式的刑事告訴或告發。', desc: '啟動刑事偵查程序，促使公權力介入調查。' },
-                { id: '3-19', label: '法律風險評估報告', prompt: '核心任務：針對企業即將推出的新商業模式或產品，進行全面的法規掃描，出具指出紅線與規避方法的評估報告。', desc: '協助企業在合法合規的前提下進行商業創新。' },
-                { id: '3-20', label: '模擬法官/檢方提問', prompt: '核心任務：扮演極度嚴苛的法官或檢察官，針對我方準備提出的說詞，進行「紅隊測試 (Red Teaming)」式的靈魂拷問。', desc: '開庭前為當事人進行魔鬼特訓，找出答辯死角。' },
-                { id: '3-21', label: '媒體公關澄清稿', prompt: '核心任務：針對引起輿論炎上的案件，在不違反偵查不公開的前提下，撰寫捍衛當事人名譽與引導風向的公關聲明。', desc: '法庭外的輿論戰，控制負面新聞對企業或個人的損害。' },
-                { id: '3-22', label: '判決書研析與找碴', prompt: '核心任務：深度拆解一份厚重的法院判決書，分析法官的心證形成過程，並找出其中論理矛盾或違反最高法院判例之處。', desc: '為上訴或再審尋求突破口的高階法理分析。' },
-                { id: '3-23', label: '賠償金額精算', prompt: '核心任務：根據醫療單據、薪資證明與霍夫曼係數，精算出合理的醫藥費、勞動力減損與精神慰撫金的具體求償金額。', desc: '將損害具象化為精確的數字，避免漫天喊價被法院駁回。' },
-                { id: '3-24', label: '法條與實務見解檢索', prompt: '核心任務：根據案情關鍵字，檢索並整理出最相關的法條依據、最高法院具體判例字號與近期指標性實務見解。', desc: '提供書狀論述的最強火力支援與權威背書。' },
-                { id: '3-25', label: '案情懶人包製作', prompt: '核心任務：將極其複雜的案情與法律關係，濃縮成一份讓當事人、媒體或一般大眾能在一分鐘內看懂的「懶人包摘要」。', desc: '降低溝通成本，快速建立共識或對外說明的利器。' }
+            c3_audiences: [
+                { id: '3-1', label: '天使投資人 (Angel)', prompt: '目標受眾：天使投資人。強調創辦人的背景、團隊熱情與解決問題的初衷。', desc: '早期資金，風險極高，更看重團隊特質與市場痛點的真實性。' },
+                { id: '3-2', label: '創投基金 (VC)', prompt: '目標受眾：創業投資基金 (VC)。強調市場規模 (TAM)、高速增長潛力與明確的退出機制 (Exit)。', desc: 'A/B輪主力，極度重視成長斜率與市場天花板。' },
+                { id: '3-3', label: '私募股權基金 (PE)', prompt: '目標受眾：私募股權基金 (PE)。強調穩定的現金流、EBITDA 成長與行業整併機會。', desc: '晚期資金或併購，只看數字與實質獲利能力，不聽夢想。' },
+                { id: '3-4', label: '企業策略投資部 (CVC)', prompt: '目標受眾：企業策略投資 (CVC)。強調我們的技術或通路如何幫母公司防禦敵人或擴張生態系。', desc: '大型企業內部的投資單位，重視與本業的戰略互補性。' },
+                { id: '3-5', label: '傳統銀行融資部', prompt: '目標受眾：銀行企業金融部。強調抵押品價值、還款來源、穩定的歷史財報與極低的違約風險。', desc: '無股權稀釋的債權融資，最看重保本與利息償還能力。' },
+                { id: '3-6', label: '政府審查委員', prompt: '目標受眾：政府科專或標案評委。強調創造在地就業、符合國家政策方針與ESG指標。', desc: '申請政府不佔股的補助款，需符合官僚程序的嚴謹度。' },
+                { id: '3-7', label: '專案合夥人/地主', prompt: '目標受眾：合資股東或地主。強調風險分擔機制、保底收益與完工後的資產增值。', desc: '房地產合建或特定專案的聯合開發夥伴。' },
+                { id: '3-8', label: '內部董事會/大老闆', prompt: '目標受眾：公司內部董事會。強調新事業的 ROI、與既有業務的資源不衝突及停損點設定。', desc: '內部創新的預算審查，需克服組織內部的抗拒。' },
+                { id: '3-9', label: '群眾募資贊助者 (C端)', prompt: '目標受眾：一般消費者 (C端)。強調產品有多酷、設計理念與支持新創的認同感。', desc: '嘖嘖、Kickstarter 等平台的直接面對消費者募資。' },
+                { id: '3-10', label: '高資產個人金主 (HNWI)', prompt: '目標受眾：高淨值人士(如傳產老闆)。將複雜的商業模式轉化為傳統「收租」或「開分店」的比喻。', desc: '傳統產業的金主，需用他們聽得懂的商業語言溝通。' },
+                { id: '3-11', label: '供應鏈上下游夥伴', prompt: '目標受眾：產業鏈合作夥伴。強調投資我們能幫他們鎖定未來的訂單或確保原料穩定。', desc: '以股換單或策略結盟的產業內投資。' },
+                { id: '3-12', label: '海外國際投資機構', prompt: '目標受眾：海外頂尖 VC。詳細說明在地市場的獨特性，以及這套模式在海外的延展性。', desc: '準備出海或引進外資的國際募資。' },
+                { id: '3-13', label: '家族辦公室 (Family Office)', prompt: '目標受眾：家族辦公室。強調長期的資產保值、抗通膨能力與低波動性的穩健商業模式。', desc: '超級富豪的資產管理機構，偏好長線投資。' },
+                { id: '3-14', label: '潛在被併購方 (Target)', prompt: '目標受眾：我們想收購的公司老闆。強調併購後我們能提供的集團資源與員工的妥善安置。', desc: '反向的商業計畫書，用來說服別人讓我們買下他。' },
+                { id: '3-15', label: '技術與學術評鑑權威', prompt: '目標受眾：學界權威或專利審查員。提供極度詳盡的架構圖、演算法創新點與實驗數據。', desc: '深科技或生技領域，通過技術 Due Diligence 的關鍵。' }
             ],
-            c4_analysis_focus: [
-                { id: '4-1', label: '構成要件該當性', prompt: '爭點分析：嚴格檢視客觀事實是否完全符合刑法法條所述的「客觀構成要件」與「主觀構成要件」，缺一不可。', desc: '刑事定罪的第一道門檻，檢驗行為是否該當於犯罪。' },
-                { id: '4-2', label: '相當因果關係', prompt: '爭點分析：檢驗加害行為與損害結果之間，是否具有客觀上的「相當因果關係」，抑或是有其他獨立的介入因素導致因果中斷。', desc: '民刑事案件判斷責任歸屬與損害賠償範圍的核心。' },
-                { id: '4-3', label: '條件因果關係', prompt: '爭點分析：依據「若無A則無B」的條件理論，初步篩選出造成結果發生的所有不可或缺的條件。', desc: '尋找因果關係的廣泛初步測試。' },
-                { id: '4-4', label: '主觀犯意 (故意/過失)', prompt: '爭點分析：從案發前的準備動作與案發後的態度，剖析嫌犯究竟是「直接故意」、「未必故意」還是單純的「有認識/無認識過失」。', desc: '決定刑度天差地遠，甚至是無罪(若法無處罰過失)的關鍵。' },
-                { id: '4-5', label: '契約成立與生效', prompt: '爭點分析：檢視雙方是否有明確的「要約」與「承諾」，意思表示是否一致，以及契約是否具備法定的生效要件(如書面要式)。', desc: '民事糾紛的起點，確認合約關係是否實質存在。' },
-                { id: '4-6', label: '違約責任歸屬', prompt: '爭點分析：釐清契約履行過程中，哪一方構成了給付遲延、給付不能或不完全給付，並判定其是否有可歸責之事由。', desc: '決定誰該為合約破局付出代價與違約金。' },
-                { id: '4-7', label: '損害賠償範圍', prompt: '爭點分析：依據民法第216條，精確界定賠償範圍應包含「所受損害(積極損害)」與「所失利益(消極損害)」，拒絕漫天要價。', desc: '限制或擴張賠償金額的法律防線。' },
-                { id: '4-8', label: '證據能力有無', prompt: '爭點分析：第一道過濾機制。檢視該項證據(如私下偷錄音、傳聞證詞)是否具備進入法庭被法官審酌的「證據能力」合法資格。', desc: '在程序上直接封殺對手致命武器的戰術。' },
-                { id: '4-9', label: '證明力強弱', prompt: '爭點分析：第二道過濾機制。即使證據合法，仍需分析該證據(如親屬偏頗證言)對證明待證事實的「證明力(可信度)」有多高。', desc: '說服法官採信我方證據、不採信對方證據的實質攻防。' },
-                { id: '4-10', label: '時效抗辯 (消滅時效)', prompt: '爭點分析：精算請求權是否已經罹於消滅時效(如侵權2年、一般15年)，直接主張時效抗辯以拒絕給付。', desc: '一擊必殺的防禦手段，無需進入實體爭執即可勝訴。' },
-                { id: '4-11', label: '誠實信用原則', prompt: '爭點分析：探討對方的主張或行使權利的方式，是否嚴重違反民法最高指導原則的「誠實信用原則 (帝王條款)」。', desc: '當具體法條無法提供公平結果時的最後救濟手段。' },
-                { id: '4-12', label: '權利濫用禁止', prompt: '爭點分析：檢視權利人行使權利(如拆屋還地)是否專以損害他人為主要目的，主張其構成權利濫用而不應受法律保護。', desc: '平衡法理與人情，阻止惡意行使合法權利的抗辯。' },
-                { id: '4-13', label: '舉證責任分配', prompt: '爭點分析：依據「誰主張，誰舉證」原則，分析本案中究竟該由原告還是被告承擔證明事實存在的義務(及舉證失敗的敗訴風險)。', desc: '訴訟勝敗的靈魂，將舉證困難的球踢給對手。' },
-                { id: '4-14', label: '共同正犯與教唆/幫助', prompt: '爭點分析：在多人犯罪中，梳理各嫌犯之間的「犯意聯絡」與「行為分擔」，界定誰是主謀(正犯)、誰是教唆或幫助犯。', desc: '決定各被告應承擔全部責任還是得減輕其刑的界線。' },
-                { id: '4-15', label: '想像競合與實質競合', prompt: '爭點分析：分析被告的一行為或數行為觸犯數罪名時，應依「想像競合(從一重處斷)」還是「數罪併罰(實質競合)」來論罪。', desc: '直接影響最終合併應執行刑期長短的法理分析。' },
-                { id: '4-16', label: '締約上過失', prompt: '爭點分析：檢視在合約尚未成立前的準備或磋商階段，一方是否因違背誠信原則(如惡意中斷談判)導致他方受有損害。', desc: '保護在交易初期付出成本之當事人的信賴利益。' },
-                { id: '4-17', label: '不當得利', prompt: '爭點分析：分析對方是否「無法律上之原因而受利益，致他人受損害」，進而請求其返還所受之利益。', desc: '合約無效或被撤銷後，請求返還財產的終極法寶。' },
-                { id: '4-18', label: '無因管理', prompt: '爭點分析：探討未受委任而為他人管理事務(如幫鄰居修漏水)之行為，是否符合本人明示或可得推知之意思，以請求償還費用。', desc: '處理見義勇為或越俎代庖產生的費用補償爭議。' },
-                { id: '4-19', label: '僱傭/委任/承攬定性', prompt: '爭點分析：從人格從屬性、經濟從屬性與組織從屬性，精準定性雙方的勞務契約究竟是適用勞基法的「僱傭」，還是「委任/承攬」。', desc: '勞資爭議的核心，決定資遣費與勞健保義務的存否。' },
-                { id: '4-20', label: '著作權實質近似', prompt: '爭點分析：在智財案件中，比對兩作品是否滿足「接觸(Access)」與「實質近似(Substantial Similarity)」的侵權要件。', desc: '判定抄襲還是獨立創作的專業比對指標。' },
-                { id: '4-21', label: '專利新穎性/進步性', prompt: '爭點分析：檢視系爭專利在申請前是否已見於刊物(新穎性)，或是否為該領域通常知識者所易於完成(進步性)，以主張專利無效。', desc: '專利侵權訴訟中最常使用的釜底抽薪反擊策略。' },
-                { id: '4-22', label: '董事受託義務 (Fiduciary)', prompt: '爭點分析：檢視公司董事或經理人在決策時，是否違反了對公司的「善良管理人注意義務」與「忠實義務」。', desc: '處理掏空、背信或衍生性股東訴訟的核心檢驗。' },
-                { id: '4-23', label: '揭穿公司面紗', prompt: '爭點分析：探討股東是否濫用公司法人之獨立地位(如惡意脫產)，主張應否認法人格，讓幕後股東直接負擔清償責任。' },
-                { id: '4-24', label: '意思表示瑕疵 (錯誤/詐欺/脅迫)', prompt: '爭點分析：檢視簽約當下，當事人的意思表示是否出於內容錯誤、或遭到對方的詐欺、脅迫，進而主張撤銷該法律行為。', desc: '推翻已簽訂之不平等條約的法律救濟途徑。' },
-                { id: '4-25', label: '違法取證與毒樹果實', prompt: '爭點分析：從證據鏈源頭檢查，只要警察前端取證違法(如無票搜索)，衍生出的所有自白與證據(毒樹果實)都應排除。', desc: '刑事辯護中摧毀檢方整個證據體系的核武器。' }
+            c4_core_sections: [
+                { id: '4-1', label: '高階主管摘要 (Exec Summary)', prompt: '聚焦章節：高階主管摘要 (Executive Summary)。將整份企劃極限濃縮，必須包含痛點、解法、市場規模、團隊優勢與資金需求。', desc: '整份計畫書的靈魂，決定投資人是否繼續往下看的關鍵。' },
+                { id: '4-2', label: '痛點與解決方案 (Problem/Solution)', prompt: '聚焦章節：痛點與解決方案。深刻描繪未被滿足的巨大痛點，並優雅地展示我們的產品如何以低成本、高效率完美解決。', desc: '創新創業的起點，必須讓投資人感同身受。' },
+                { id: '4-3', label: '市場規模與趨勢 (Market Sizing)', prompt: '聚焦章節：市場分析。推演我們的可服務市場天花板有多高，並附上具公信力的產業 CAGR 成長率背書。', desc: '證明這是一個值得投入資金的「大池塘」。' },
+                { id: '4-4', label: '產品與核心技術 (Product/Tech)', prompt: '聚焦章節：產品與技術。展示產品 UI/UX 或系統架構，強調難以被輕易複製的技術壁壘。', desc: '展現團隊的硬實力與產品的完成度 (MVP 狀態)。' },
+                { id: '4-5', label: '商業模式與變現 (Business Model)', prompt: '聚焦章節：商業模式。清晰說明我們「靠什麼賺錢」，並描繪定價策略的合理性。', desc: '投資人最關心的核心：如何將流量或技術轉換為現金。' },
+                { id: '4-6', label: '競爭對手分析 (Competition)', prompt: '聚焦章節：競品分析。畫出競爭者象限圖，客觀列出對手的強項，並突顯我們差異化的降維打擊策略。', desc: '展現團隊對市場的敬畏與知己知彼的戰略眼光。' },
+                { id: '4-7', label: '行銷與增長策略 (Go-to-Market)', prompt: '聚焦章節：GTM 進入市場策略。說明如何獲取第一批種子用戶，以及達成指數型裂變增長的戰術。', desc: '有了好產品後，如何賣出去的具體戰術。' },
+                { id: '4-8', label: '經營團隊與顧問 (Team)', prompt: '聚焦章節：團隊介紹。強調核心成員過往的成功經驗、互補的基因與行業顧問陣容背書。', desc: '早期投資最看重的部分，證明這群人有能力執行計畫。' },
+                { id: '4-9', label: '歷史牽引力與實績 (Traction)', prompt: '聚焦章節：歷史牽引力 (Traction)。用營收成長曲線、活躍用戶數等數據證明市場已經買單。', desc: '用過去的完美數據，降低投資人對未來的疑慮。' },
+                { id: '4-10', label: '財務預測與假設 (Financials)', prompt: '聚焦章節：未來財務預測。提供損益表預估、現金流消耗速度 (Burn Rate) 與損益兩平點的時間點。', desc: 'CFO 最愛看的章節，展現團隊對數字的掌控力。' },
+                { id: '4-11', label: '資金需求與用途 (The Ask)', prompt: '聚焦章節：資金募集計畫。明確提出需要募資多少錢、釋出多少股權，以及資金的精確分配比例。', desc: '醜話說在前頭，明確的報價與資源分配。' },
+                { id: '4-12', label: '里程碑與未來藍圖 (Roadmap)', prompt: '聚焦章節：未來發展藍圖。呈現拿到資金後，在各季將解鎖哪些關鍵技術或達成何種營收目標。', desc: '給投資人一個清晰的期待與未來的查核點。' },
+                { id: '4-13', label: '風險控管與應對 (Risks)', prompt: '聚焦章節：風險分析與對策。主動提出潛在的地雷，並附上完善的預防與危機處理備案 (Plan B)。', desc: '展現成熟管理者的思慮周全，不盲目樂觀。' },
+                { id: '4-14', label: '退場機制規劃 (Exit Strategy)', prompt: '聚焦章節：退場機制。描繪投資人未來的獲利了結路徑，是 IPO 上市還是被同業巨頭溢價併購？', desc: '回答 VC 最核心的問題：「我怎麼把錢拿回來？」' },
+                { id: '4-15', label: 'ESG 與社會影響力 (Impact)', prompt: '聚焦章節：永續與 ESG 效益。補充計畫對節能減碳、公司治理或社會平權的貢獻。', desc: '外資與大型機構投資人越來越看重的非財務指標。' }
             ],
-            c5_evidence_types: [
-                { id: '5-1', label: '警詢/偵訊筆錄', prompt: '證據類型：警察局或地檢署的訊問筆錄。須敏銳比對被告與證人在多次筆錄中是否有前後不一、翻供或遭到誘導的痕跡。', desc: '認定犯罪事實最基礎但也最容易出現瑕疵的供述證據。' },
-                { id: '5-2', label: '法庭詰問筆錄', prompt: '證據類型：法庭上的交互詰問逐字稿。分析敵性證人在面對尖銳提問時的閃躲、矛盾或被逼出的真相。', desc: '最具證據能力的法庭實境紀錄。' },
-                { id: '5-3', label: '契約/協議書正本', prompt: '證據類型：雙方簽署的商業合約、切結書或和解書。字斟句酌地檢視條款定義、免責事由與違約金約定。', desc: '民事糾紛中決定雙方權利義務的最強鐵證。' },
-                { id: '5-4', label: '通聯記錄/基地台', prompt: '證據類型：電信公司調閱的通話時間與基地台軌跡。用以戳破嫌犯的不在場證明，或證明共犯間的密切聯繫。', desc: '無法篡改的客觀數位時空座標。' },
-                { id: '5-5', label: 'Line/Email 對話截圖', prompt: '證據類型：Line, WeChat 或 Email 通訊軟體截圖。挖掘對話中的暗語、承諾、威脅字眼，並留意是否有刪除對話的斷層。', desc: '現代訴訟最常出現、能展現當下真實意圖的數位證據。' },
-                { id: '5-6', label: '監視器/行車紀錄器', prompt: '證據類型：CCTV 監視器或車輛行車紀錄器影像。將影像中的客觀時間與動作，作為打臉嫌犯謊言的絕對利器。', desc: '還原車禍肇責或犯罪現場最直接的「一槍斃命」證據。' },
-                { id: '5-7', label: '驗傷單/法醫報告', prompt: '證據類型：醫院診斷證明或法醫解剖報告。比對傷勢的深淺、角度與成因，判斷是否與被告供稱的凶器或跌倒方向吻合。', desc: '傷害、殺人或家暴案件中不可或缺的客觀醫療鑑定。' },
-                { id: '5-8', label: '現場勘察/鑑識報告', prompt: '證據類型：警方現場繪測圖與鑑識報告。尋找指紋、DNA、血跡噴濺痕，判斷現場是否有遭破壞或第三人存在的可能。', desc: '透過微物跡證讓犯罪現場自己說話的科學證據。' },
-                { id: '5-9', label: '銀行對帳單/金流', prompt: '證據類型：銀行匯款明細與帳戶歷史明細。追蹤異常的大額提領、匯款水單，證明詐騙贓款去向或行賄的對價關係。', desc: '洗錢、詐欺與貪污案件定罪的核心命脈。' },
-                { id: '5-10', label: '測謊鑑定報告', prompt: '證據類型：刑事局或調查局的測謊圖譜結果。雖在台灣僅能作為參考，但可用來評估被告心虛或強化其無罪抗辯的信心。', desc: '輔助判斷供述真實性的心理生理檢測。' },
-                { id: '5-11', label: '交通事故初判表/鑑定', prompt: '證據類型：警方初步分析研判表或車鑑會鑑定意見書。解讀報告中關於路權、超速、未注意車前狀況的肇事主次因記載。', desc: '車禍民事求償與過失傷害定罪的權威依據。' },
-                { id: '5-12', label: '精神鑑定報告', prompt: '證據類型：醫院精神科開具的行為時精神狀態鑑定報告。判斷被告是否受幻聽、妄想影響，符合刑法第19條減免刑責要件。', desc: '重大暴力犯罪中，辯方爭取免死或減刑的關鍵科學證據。' },
-                { id: '5-13', label: '商業發票/報價單', prompt: '證據類型：統一發票、報價單、驗收單或出貨單。用以證明交易確實發生、貨物已交付或作為計算損害賠償金額的基準。', desc: '商業履約爭議中證明「已提供勞務或商品」的憑證。' },
-                { id: '5-14', label: '數位鑑識 (硬碟/手機)', prompt: '證據類型：查扣之電腦硬碟或手機的數位鑑識萃取報告。還原被刪除的照片、搜尋紀錄或隱藏資料夾中的犯罪計畫。', desc: '破解白領犯罪、兒少性剝削或妨害秘密罪的高科技證據。' },
-                { id: '5-15', label: '錄音/錄影光碟', prompt: '證據類型：私下蒐證錄音或會議錄影檔。分析對話的上下文脈絡，並評估其是否構成違法監聽而喪失證據能力。', desc: '常包含當事人承認欠款或恐嚇威脅的直接聲音紀錄。' },
-                { id: '5-16', label: '證人具結證言', prompt: '證據類型：經具結願意負偽證罪責的證人陳述。需嚴格檢視其與雙方的親屬/敵對關係，以及案發時是否有清晰的觀察能力。', desc: '在缺乏物證時，法官形成心證的重要參考。' },
-                { id: '5-17', label: '被告自白書/悔過書', prompt: '證據類型：被告親筆寫下的認罪自白或給被害人的道歉信。需檢視是否是在遭到警察脅迫、利誘或錯誤認知下所簽署。', desc: '具有極強證明力，但辯方常主攻其「欠缺任意性」以求排除。' },
-                { id: '5-18', label: '內部簽呈/會議紀錄', prompt: '證據類型：企業內部的 Email、簽呈核示或董事會會議紀錄。用以證明誰是最終決策者、是否明知故犯或有無盡到注意義務。', desc: '揪出背信、掏空或勞資爭議中「資方惡意」的內部文件。' },
-                { id: '5-19', label: '專利說明書/侵權鑑定', prompt: '證據類型：專利局核發的說明書或財團法人出具的侵權比對報告。透過「文義讀取」與「均等論」判斷是否落入專利範圍。', desc: '智財案件中決定侵權成立與否的核心技術文件。' },
-                { id: '5-20', label: '稅務申報/會計憑證', prompt: '證據類型：報稅資料、資產負債表與會計傳票。從異常的作帳手法、虛開發票中尋找逃漏稅或掏空公司資產的蛛絲馬跡。', desc: '應對國稅局查核或股東衍生訴訟的財務鐵證。' },
-                { id: '5-21', label: '網頁庫存/社群貼文', prompt: '證據類型：透過 Wayback Machine 抓取的歷史網頁、FB/IG 的炫富貼文或公然侮辱留言。用於打臉被告聲稱沒錢或不在場的謊言。', desc: '網路誹謗、詐欺或侵害商標案件中極易被刪除的數位足跡。' },
-                { id: '5-22', label: 'GPS軌跡/ETC紀錄', prompt: '證據類型：車輛 GPS 定位系統、eTag 高速公路通行紀錄或悠遊卡刷卡明細。精準描繪當事人特定時間的空間移動路線。', desc: '破壞不在場證明或確認侵占車輛位置的關鍵數據。' },
-                { id: '5-23', label: '扣押物品清單', prompt: '證據類型：警方搜索後製作的扣押物品收據/目錄表。檢視清單上是否有載明毒品、凶器，以及搜索範圍是否超越了搜索票授權。', desc: '確認物證來源合法性與關聯性的程序性文件。' },
-                { id: '5-24', label: '匿名檢舉信/吹哨者', prompt: '證據類型：未具名的檢舉情報或內部吹哨者提供的爆料文件。雖不能直接作為定罪唯一證據，但可作為開啟後續調查的破口。', desc: '貪污、企業舞弊案件中常引爆核彈的第一手線索。' },
-                { id: '5-25', label: '專家證人意見書', prompt: '證據類型：會計師、結構技師或大學教授等專家出具的專業意見。利用其高度權威性與公信力，作為法庭上影響法官心證的重磅武器。', desc: '當案件涉及高度專業知識(如工程瑕疵)時的勝負關鍵。' }
+            c5_business_models: [
+                { id: '5-1', label: 'SaaS 軟體訂閱制', prompt: '變現模式：SaaS 訂閱制。強調經常性收入 (MRR/ARR) 與極低的流失率 (Churn)。', desc: '軟體業最受歡迎的模式，估值倍數通常最高。' },
+                { id: '5-2', label: 'B2B 企業級授權 (Enterprise)', prompt: '變現模式：B2B 企業專案授權。強調高客單價、長銷售週期與高昂的轉換成本 (Switching Cost)。', desc: 'ToB 軟體或硬體設備，毛利高但需要強大的業務團隊。' },
+                { id: '5-3', label: '雙邊市場平台 (Marketplace)', prompt: '變現模式：雙邊媒合平台。透過媒合供給與需求雙方抽取手續費，強調強大的「網路效應」。', desc: '初期燒錢補貼，一旦形成壟斷，獲利能力驚人。' },
+                { id: '5-4', label: '免費增值模式 (Freemium)', prompt: '變現模式：免費增值 (Freemium)。以免費基礎功能大量獲取用戶，再透過痛點限制逼迫升級付費版。', desc: 'Dropbox, Spotify 常用的用戶裂變增長策略。' },
+                { id: '5-5', label: '硬體+耗材/訂閱 (刀片模式)', prompt: '變現模式：刮鬍刀模式。以極低利潤售出核心硬體，靠後續專屬耗材、維修或軟體訂閱賺取暴利。', desc: '如 Nespresso 或遊戲主機的長線獲利法。' },
+                { id: '5-6', label: 'D2C 直接面對消費者', prompt: '變現模式：D2C 模式。砍掉所有中間商，品牌直接透過自建電商與消費者溝通，獲取最高毛利率。', desc: '新創實體品牌常用的去中間化策略。' },
+                { id: '5-7', label: 'API / 基礎設施即服務', prompt: '變現模式：PaaS / API 經濟。提供底層技術接口，按呼叫次數或流量計費，成為行業送水人。', desc: '隱藏在眾多成功 App 背後的底層技術供應商。' },
+                { id: '5-8', label: '資料變現 (Data Monetization)', prompt: '變現模式：資料變現。核心服務免費，將使用者行為軌跡去識別化後轉化為商業報告賣給 B 端。', desc: '科技巨頭的底層印鈔機。' },
+                { id: '5-9', label: '傳統買斷與零售 (Retail)', prompt: '變現模式：傳統零售買斷。強調庫存周轉率、坪效，透過規模經濟壓低進貨成本極大化利潤。', desc: '實體店面、快消品最經典的商業邏輯。' },
+                { id: '5-10', label: '特許加盟與授權 (Franchise)', prompt: '變現模式：特許加盟。總部賺取加盟金與原物料利差，利用他人的資金快速擴張品牌版圖。', desc: '餐飲連鎖快速席捲市場的擴張模式。' },
+                { id: '5-11', label: '廣告收益模型 (Ad-Supported)', prompt: '變現模式：流量廣告變現。內容免費，透過極高日活吸引廣告主，強調點擊率與千次曝光收益。', desc: '內容媒體或休閒手遊的主要生存方式。' },
+                { id: '5-12', label: '租賃與共享經濟 (Sharing)', prompt: '變現模式：共享租賃。將閒置的高價資產使用權切割出租，提高資產周轉頻率創造收益。', desc: '將擁有權轉為使用權的模式。' },
+                { id: '5-13', label: '開源商業化 (Open Source)', prompt: '變現模式：開源軟體商業化。核心代碼免費，對企業級用戶收取技術支援或進階安全功能的費用。', desc: '底層技術軟體的護城河策略。' },
+                { id: '5-14', label: '動態定價與競價 (Dynamic Pricing)', prompt: '變現模式：動態定價。根據供需關係，利用演算法即時調整價格，實現利潤極大化。', desc: '資源有限且無法庫存的服務業必備策略。' },
+                { id: '5-15', label: '逆向拍賣/C2B 模式', prompt: '變現模式：C2B 逆向拍賣。消費者提出需求，讓企業端來競標接單，解決長尾市場的媒合效率。', desc: '接案平台、特殊客製化服務的顛覆性模式。' }
             ],
-            c6_reasoning_models: [
-                { id: '6-1', label: 'IRAC 法律推理模型', prompt: '推理模型：使用標準的 IRAC 架構 (Issue 爭點 -> Rule 法條規則 -> Application 事實涵攝 -> Conclusion 結論) 進行嚴密且無懈可擊的法理推演。', desc: '法學院與律師寫作最經典、最不容易出錯的邏輯框架。' },
-                { id: '6-2', label: '三階層犯罪論', prompt: '推理模型：依據刑法三階層 (構成要件該當性 -> 違法性 -> 罪責)，如剝洋蔥般逐層檢視被告的行為是否能夠最終成立犯罪。', desc: '刑事案件分析罪與非罪、阻卻違法與減免刑責的絕對標準。' },
-                { id: '6-3', label: '請求權基礎分析 (Claim)', prompt: '推理模型：精確找出原告「可以向被告主張什麼權利」的具體法條(如民法184條侵權、179條不當得利)，並一一檢驗其要件是否滿足。', desc: '民事訴訟的靈魂，找不到請求權基礎，訴狀寫再好都會敗訴。' },
-                { id: '6-4', label: '賽局理論 (Game Theory)', prompt: '推理模型：以「囚徒困境」等賽局思維，分析共犯之間的利益衝突與背叛機率，找出分化、策反同案被告或在談判中逼和的最佳策略。', desc: '用於設計認罪協商、突破共犯心防或商業談判的心理學武器。' },
-                { id: '6-5', label: '經驗法則與論理法則', prompt: '推理模型：不拘泥於法條文字，而是以社會一般大眾的「日常經驗法則」與客觀的「邏輯論理」，強力檢驗對手說詞中極度不合理、違反常理的破綻。', desc: '說服法官「這說法太瞎了，根本不合邏輯」的最強武器。' },
-                { id: '6-6', label: '第一性原理 (First Principles)', prompt: '推理模型：剝除所有過去的判例偏見與複雜表象，回歸該法律制度設立的「最初目的與保護法益(第一性原理)」，重新向上推導本案的最佳解。', desc: '遇到前所未有的新型態案件(如虛擬資產)時的破局思維。' },
-                { id: '6-7', label: '逆向工程思維 (Reverse)', prompt: '推理模型：從我們想要的「完美無罪判決/勝訴結果」出發，往回一步步推算我們需要在法庭上提出哪些證據、證明哪些要件才能達成這個目標。', desc: '以終為始，反向構建訴訟策略與證據清單的高效方法。' },
-                { id: '6-8', label: '奧卡姆剃刀 (最簡解釋)', prompt: '推理模型：如無必要，勿增實體。在眾多解釋案發經過的版本中，主張「假設最少、最不需要巧合」的那個版本，才是最接近真相的客觀事實。', desc: '用以反駁對手為了脫罪而編織的極度複雜、充滿巧合的謊言。' },
-                { id: '6-9', label: '毒樹果實理論', prompt: '推理模型：從證據鏈的最源頭開始嚴格檢查。只要警察前端的搜索或逮捕違法(毒樹)，衍生出的所有自白與扣押物(果實)都應主張無證據能力而被排除。', desc: '刑事辯護中透過程序正義摧毀檢方實體證據的核彈級戰術。' },
-                { id: '6-10', label: '比例原則 (適當/必要/衡平)', prompt: '推理模型：嚴格檢驗國家公權力(如羈押)或個人的自衛行為，是否符合適當性(能達成目的)、必要性(侵害最小)與狹義比例原則(法益均衡)。', desc: '對抗政府行政處分、違法搜索或主張防衛過當的憲法級武器。' },
-                { id: '6-11', label: '信賴保護原則', prompt: '推理模型：論證人民因為信賴行政機關先前的行為或解釋，而做出了財產處分，國家事後不能隨意變更政策而侵害人民既有的信賴利益。', desc: '稅務救濟或行政訴訟中保護民眾免受政府朝令夕改損害的防線。' },
-                { id: '6-12', label: '利益衡量原則 (Balancing)', prompt: '推理模型：當兩種合法的法益發生衝突(如新聞自由 vs 隱私權)時，將雙方的利益放在天平上，客觀衡量哪一方的價值更值得被法律優先保護。', desc: '處理妨害名譽、言論自由等沒有絕對對錯案件的說理框架。' },
-                { id: '6-13', label: '假設檢定 (H0 虛無假說)', prompt: '推理模型：設定「被告無罪」為虛無假說(H0)。論證檢方提出的證據，其強度根本不足以推翻 H0 達到「超越合理懷疑」的境界，因此應判無罪。', desc: '用嚴謹的統計邏輯強化無罪推定的法庭說服力。' },
-                { id: '6-14', label: '蒙地卡羅風險模擬', prompt: '推理模型：(沙盤推演) 導入多種變數(法官心證、證人翻供機率)，模擬本案在數十種不同開庭情境下的可能判決結果，以評估最佳的期望值(和解或硬幹)。', desc: '協助大型企業客戶在面臨鉅額訴訟時，做出最理性的商業決策。' },
-                { id: '6-15', label: '決策樹 (Decision Tree)', prompt: '推理模型：建立一棵訴訟決策樹。如果抗辯A失敗，退保抗辯B；如果抗辯B又失敗，最後主張減輕賠償C。將所有可能的法律路徑視覺化。', desc: '為複雜案件建立層層防禦陣地，確保不漏算任何救濟管道。' },
-                { id: '6-16', label: '囚徒困境分析', prompt: '推理模型：分析在隔離訊問下，同案被告因為無法串證、害怕對方先招供而背叛彼此的心理狀態。藉此評估共犯咬出主謀的可能性。', desc: '檢察官突破共犯結構，或辯方律師預判同夥是否會出賣當事人的利器。' },
-                { id: '6-17', label: '動機三角 (舞弊三角)', prompt: '推理模型：以白領犯罪的舞弊三角理論分析：該員工是否面臨財務「壓力」、公司內控是否有「機會」漏洞、他又是如何自我「合理化」其貪污行為。', desc: '深度剖析企業掏空、背信或內線交易犯罪嫌疑人的心理動機。' },
-                { id: '6-18', label: '洛卡交換原理', prompt: '推理模型：凡走過必留下痕跡。兩物體接觸必然產生微物轉移。從這個科學視角出發，強烈質疑如果被告真的去過現場，為何沒有留下任何毛髮或指紋？', desc: '利用法醫學與鑑識科學的鐵律，攻擊檢方證據鏈的薄弱環節。' },
-                { id: '6-19', label: '破窗效應', prompt: '推理模型：從社會心理學角度論述。指出如果不對本案的微小侵權或違約行為予以重罰，將會引發破窗效應，導致未來更多人效仿，造成更巨大的社會成本。', desc: '在求償或要求重判時，拉高案件社會影響力層級的論述技巧。' },
-                { id: '6-20', label: '因果關係中斷測試', prompt: '推理模型：提出一個「獨立的第三者行為或天災」作為介入因素，論證這個突發事件截斷了被告最初行為與最終損害之間的因果傳遞鏈條。', desc: '過失傷害或醫療糾紛中，將肇事責任推卸給不可抗力或他人的經典戰術。' },
-                { id: '6-21', label: '演繹法與歸納法', prompt: '推理模型：交替使用演繹法(從大前提法條推導至個案結論)與歸納法(收集多個相似判決歸納出實務見解趨勢)，建構如銅牆鐵壁般的論述結構。', desc: '寫作高階法律意見書或最高法院上訴理由狀必備的嚴密邏輯。' },
-                { id: '6-22', label: '類比推理', prompt: '推理模型：當遇到法律沒有明文規定的新興爭議(如虛擬寶物遭竊)時，尋找法律性質最相近的傳統條文(如動產竊盜)進行「類比適用」，填補法律漏洞。', desc: '展現深厚法學底蘊，為科技或新創案件尋找法源依據的創造性思考。' },
-                { id: '6-23', label: '紅隊測試 (Red Teaming)', prompt: '推理模型：完全站在敵對律師或嚴苛法官的立場(扮演紅隊)，對我們自己草擬的書狀或策略發起最惡毒、最不留情面的攻擊，找出所有可能被打臉的死角。', desc: '送出書狀前必須經歷的終極自我審查與壓力測試。' },
-                { id: '6-24', label: '蘇格拉底詰問法', prompt: '推理模型：在交互詰問中，不直接指控證人說謊。而是透過連續拋出看似無關緊要、卻環環相扣的問題，引導(逼迫)證人自己說出互相矛盾的答案。', desc: '法庭上最優雅也最致命的問話藝術，讓謊言不攻自破。' },
-                { id: '6-25', label: '蝴蝶效應 (連鎖反應)', prompt: '推理模型：論證被告最初一個看似微不足道的過失違規，是如何透過一連串不幸的巧合，最終引發了不可收拾的災難，藉此爭取降低其「可預見性」與過失責任。', desc: '在重大公安意外或連環車禍中，試圖稀釋單一被告責任的論述策略。' }
+            c6_financial_metrics: [
+                { id: '6-1', label: 'LTV / CAC (健康度比值)', prompt: '關鍵指標：LTV/CAC 比值大於 3，證明每花一塊錢行銷能賺回三倍利潤，商業模式極度健康。', desc: '評估 SaaS 或電商是否值得砸錢擴張的絕對指標。' },
+                { id: '6-2', label: 'MRR / ARR (經常性營收)', prompt: '關鍵指標：每月/每年經常性營收 (MRR/ARR)。強調營收的可預測性與穩定增長。', desc: '訂閱制服務估值的核心基準。' },
+                { id: '6-3', label: 'EBITDA (稅息折舊前利潤)', prompt: '關鍵指標：EBITDA。剔除稅制與非現金折舊干擾，最純粹地展現公司本業的真實印鈔能力。', desc: 'PE 私募基金在併購估值時最看重的核心數據。' },
+                { id: '6-4', label: 'Burn Rate & Runway (燒錢率)', prompt: '關鍵指標：每月淨資金消耗率 (Burn Rate) 與剩餘存活月數 (Runway)。', desc: '新創公司生死存亡的倒數計時器。' },
+                { id: '6-5', label: 'CAGR (年複合成長率)', prompt: '關鍵指標：CAGR。展示過去或未來 5 年市場與營收的長期穩健爆發力。', desc: '展示產業大趨勢或公司長期潛力的標準寫法。' },
+                { id: '6-6', label: 'Gross Margin (毛利率優化)', prompt: '關鍵指標：毛利率。深入分析如何透過技術升級或規模經濟，大幅拉升毛利率展現定價權。', desc: '檢視產品是否有核心競爭力，還是只在殺價競爭。' },
+                { id: '6-7', label: 'Payback Period (成本回收期)', prompt: '關鍵指標：獲客成本回收期。證明能在極短時間內收回獲取一個客戶的行銷成本。', desc: '評估資金運用效率與現金流壓力的關鍵。' },
+                { id: '6-8', label: 'Churn Rate (客戶流失率)', prompt: '關鍵指標：客戶流失率。提出具體的 Customer Success 策略，證明有能力將月流失率壓低。', desc: '訂閱制水桶底部的破洞，流失率太高倒水進去也沒用。' },
+                { id: '6-9', label: 'ROI / IRR (投資報酬率)', prompt: '關鍵指標：投資報酬率 (ROI) 與內部報酬率 (IRR)。精算出令金主無法拒絕的年化報酬率。', desc: '專案融資或不動產開發的終極及格線。' },
+                { id: '6-10', label: 'ARPU / AOV (平均客單價)', prompt: '關鍵指標：每用戶平均收入 (ARPU) 或平均客單價 (AOV)。闡述如何透過連帶銷售提升單客產值。', desc: '在流量紅利見底的時代，提升營收的另一條腿。' },
+                { id: '6-11', label: 'NPS (淨推薦值)', prompt: '關鍵指標：淨推薦值 (NPS)。用高分證明顧客對產品的熱愛與強大的口碑裂變潛力。', desc: '衡量顧客滿意度與品牌忠誠度的非財務領先指標。' },
+                { id: '6-12', label: 'DAU / MAU (活躍用戶黏著度)', prompt: '關鍵指標：日活/月活比值。證明產品是用戶每天都離不開、黏著度極高的剛需產品。', desc: '社交平台、內容媒體或 C 端工具的命脈。' },
+                { id: '6-13', label: 'Working Capital (營運資金)', prompt: '關鍵指標：營運資金週轉天數。強調對供應商的強勢議價與快速收款能力，現金流極佳。', desc: '買賣業與製造業的血液循環健康度指標。' },
+                { id: '6-14', label: 'Unit Economics (單本經濟學)', prompt: '關鍵指標：單本經濟模型。證明「賣出每一單產品」的毛利絕對是正數，規模放大必定獲利。', desc: '防範「賣越多賠越多」的補貼陷阱。' },
+                { id: '6-15', label: 'TAM / SAM / SOM (市場規模)', prompt: '關鍵指標：市場規模漏斗。從總潛在市場到可獲得市場，數字推演必須邏輯自洽。', desc: '讓投資人確信天花板夠高，值得砸大錢的分析框架。' }
             ],
-            c7_strategies: [
-                { id: '7-1', label: '積極無罪答辯', prompt: '訴訟策略：堅壁清野的無罪答辯。全面否認犯罪事實，主攻檢方證據不足、指控矛盾，不留任何妥協空間，目標是取得法院 100% 的無罪判決。', desc: '當事人堅稱冤枉且檢方證據薄弱時的最高風險/最高報酬策略。' },
-                { id: '7-2', label: '罪疑唯輕/證據不足', prompt: '訴訟策略：運用「罪疑唯輕」原則。不需證明當事人絕對清白，只需在法官心中植入「合理的懷疑」，論證檢方證據未達毫無疑義之確信程度。', desc: '刑事辯護中最常使用、也最容易動搖法官心證的戰術。' },
-                { id: '7-3', label: '阻卻違法/減刑抗辯', prompt: '訴訟策略：承認客觀行為，但主張具備「正當防衛」、「緊急避難」等阻卻違法事由；或主攻情堪憫恕、精神耗弱等法定的減輕刑責條款。', desc: '客觀證據確鑿無法否認時，退而求其次爭取最輕處罰的務實打法。' },
-                { id: '7-4', label: '認罪協商/緩刑爭取', prompt: '訴訟策略：全盤認罪並展現深切悔意。主動賠償被害人達成和解，配合檢方繳回犯罪所得，全力說服法官給予「緩刑」或易科罰金的自新機會。', desc: '罪證確鑿且刑度不高時，讓當事人免於牢獄之災的最佳解。' },
-                { id: '7-5', label: '拖延戰術/程序抗辯', prompt: '訴訟策略：合法利用各種程序手段(如聲請法官迴避、不斷聲請調查新證據、主張管轄權錯誤)來延滯訴訟進度，換取當事人轉移資產或談判籌碼的時間。', desc: '兵不厭詐。為處於劣勢的當事人爭取喘息空間的程序干擾戰術。' },
-                { id: '7-6', label: '突襲性裁判防禦', prompt: '訴訟策略：嚴防法官未經辯論即下判決。時刻緊盯法庭上的爭點整理，若發現法官心證偏離，立刻當庭提出異議，確保所有對我方有利的抗辯都被列入紀錄。', desc: '確保程序正義，為日後上訴第二審保留強大火力與依據。' },
-                { id: '7-7', label: '尋求庭外和解/調解', prompt: '訴訟策略：以戰逼和。在法庭上展現強大火力給予對手極限施壓，同時在庭外遞出橄欖枝，誘導對手考量訴訟成本與敗訴風險，同意我方開出的和解條件。', desc: '商業糾紛中最有效率、能創造雙贏且避免判決不可控風險的策略。' },
-                { id: '7-8', label: '釜底抽薪(破壞因果)', prompt: '訴訟策略：不爭執對方受傷或損失的事實，但全力攻擊「這不是我造成的」。透過引入第三方過失或天災，徹底斬斷我方行為與損害結果之間的因果關係鏈。', desc: '過失傷害或醫療糾紛中，完美切割責任的防禦核心。' },
-                { id: '7-9', label: '轉移焦點/替罪羔羊', prompt: '訴訟策略：混淆視聽。在多名被告或複雜的企業弊案中，將所有的決策責任與犯罪故意，巧妙地推給已經潛逃的主謀或某個不知情的基層代罪羔羊。', desc: '共同正犯案件中常見的「死道友不死貧道」自保戰術。' },
-                { id: '7-10', label: '敵性證人信用摧毀', prompt: '訴訟策略：在交互詰問中，不直接攻擊證詞內容，而是針對證人的品格、前科、與對造的親屬/金錢利益關係進行猛烈抨擊，徹底摧毀其在法官眼中的可信度。', desc: '當對方證據全靠單一證人咬死時的致命打擊技巧。' },
-                { id: '7-11', label: '切割共同正犯關係', prompt: '訴訟策略：論證當事人只是一時糊塗的「幫助犯」或「邊緣角色」，完全沒有參與核心犯罪計畫的犯意聯絡，藉此大幅降低應分擔的刑責與賠償金額。', desc: '詐騙車手或企業基層員工脫離重罪指控的救命索。' },
-                { id: '7-12', label: '尋找程序重大瑕疵', prompt: '訴訟策略：拿著放大鏡檢視檢警的辦案卷宗。尋找漏簽名、未告知權利、無票搜索等程序瑕疵，以此主張取得的證據違法，應予排除。', desc: '毒樹果實理論的實戰應用，從根本上瓦解檢方證據庫。' },
-                { id: '7-13', label: '主張管轄權錯誤', prompt: '訴訟策略：在答辯第一步，即主張本法院對此案無管轄權(如應由專屬管轄或外國法院審理)，要求將案件移送，藉此增加對手的訴訟成本與難度。', desc: '涉外案件或契約有明定管轄法院時的先發制人程序手段。' },
-                { id: '7-14', label: '提起反訴/交叉請求', prompt: '訴訟策略：最好的防禦是攻擊。在被告身分下，針對同一事件對原告提起「反訴」，指控原告也有違約或侵權，要求抵銷賠償甚至反過來要對方賠錢。', desc: '反轉挨打局勢，讓原告也面臨敗訴風險的恐怖平衡戰術。' },
-                { id: '7-15', label: '聲請法官/檢察官迴避', prompt: '訴訟策略：若發現法官/檢察官與對造有親屬、投資關係或在庭上展現明顯偏頗，果斷依據訴訟法具狀聲請其迴避，確保審判的絕對中立。', desc: '遇到恐龍法官或偏頗審判時，保護當事人權益的核選項。' },
-                { id: '7-16', label: '輿論施壓/媒體戰', prompt: '訴訟策略：法庭外開闢第二戰場。透過召開記者會、發布聲明稿或找 KOL 帶風向，利用社會大眾的道德同情心對法院或對手施加無形的輿論壓力。', desc: '處理公眾矚目案件、政治案件或大企業糾紛時的雙面刃。' },
-                { id: '7-17', label: '假扣押/假處分逼和', prompt: '訴訟策略：在起訴前或同時，突襲式地向法院聲請扣押對方的銀行帳戶或查封房產。切斷對手的金流，製造極大恐慌，逼迫對方迅速低頭求和。', desc: '民事訴訟中最狠毒、最能快速逼出談判結果的「掐脖子」戰術。' },
-                { id: '7-18', label: '申請大法法庭統一見解', prompt: '訴訟策略：當發現最高法院對此類案件的歷年判決見解不一、出現歧異時，主動聲請提案至「大法法庭」尋求統一見解，創造翻盤的歷史契機。', desc: '在最高法院三審階段，尋求突破傳統判決框架的高難度挑戰。' },
-                { id: '7-9', label: '聲請釋憲/憲法法庭', prompt: '訴訟策略：窮盡一切救濟途徑後，主張判決所適用的法律本身「違背憲法保障的基本人權」，向憲法法庭聲請法規範違憲審查，尋求終極翻案。', desc: '改變國家法律歷史、極具學術與人權深度的終極訴訟手段。' },
-                { id: '7-20', label: '專家證人降維打擊', prompt: '訴訟策略：重金聘請該領域最權威的台大教授、資深法醫或結構技師出庭作證。用碾壓級的專業知識與學術光環，直接粉碎對造提出的粗糙論點。', desc: '在醫療、工程、專利等高度專業案件中，用錢砸出來的火力優勢。' },
-                { id: '7-21', label: '溫情攻勢/被害人原諒', prompt: '訴訟策略：放下所有法律抗辯，動用一切人脈資源向被害人家屬展現最卑微的懺悔，只求拿到那張能讓法官大幅減刑的「和解書與不追究聲明」。', desc: '死亡車禍或過失致死案件中，比請十個名律師都有效的保命符。' },
-                { id: '7-22', label: '切割法人與自然人責任', prompt: '訴訟策略：在企業弊案中，築起防火牆。主張這只是個別基層員工的個人違法行為，公司高層完全不知情且已盡監督義務，避免整間公司被連坐開罰。', desc: '保護企業董事長與品牌聲譽免受重大貪污或環保公安案件波及。' },
-                { id: '7-23', label: '挑毛病/字斟句酌', prompt: '訴訟策略：化身文字學家。死死咬住對造書狀或合約中的某個錯別字、標點符號或語意模糊的詞彙，無限放大其歧義，將解釋導向對我方有利的方向。', desc: '在契約爭議中，利用「條款應作對草擬者不利解釋」原則的刁鑽打法。' },
-                { id: '7-24', label: '證據排除法則運用', prompt: '訴訟策略：不爭執證據內容的真實性，而是專攻證據「取得過程的違法性」(如私人偷錄音侵害隱私)。主張該證據依權衡法則應予排除，不得作為判決基礎。', desc: '防禦通姦抓姦、商業竊密等私下違法蒐證最有效的法律盾牌。' },
-                { id: '7-25', label: '轉換法律定性', prompt: '訴訟策略：移花接木。將檢察官起訴的「刑事詐欺重罪」，透過重新包裝合約關係，論證這只不過是「民事投資糾紛」或「債務不履行」，成功將案件導向無罪。', desc: '商業犯罪辯護中，化解刑事危機最漂亮、最高段的降維打擊。' }
+            c7_competitive_advantages: [
+                { id: '7-1', label: '專利與硬核技術壁壘', prompt: '護城河：專利與深科技壁壘。強調擁有排他性的專利或獨家演算法，對手砸大錢也難以追上。', desc: '最堅固的護城河，適用於生技、半導體與 AI 技術。' },
+                { id: '7-2', label: '強大網路效應 (Network Effects)', prompt: '護城河：網路效應。證明平台「使用者越多價值越高」，跨越臨界點後對手將無法顛覆。', desc: '社群媒體與雙邊媒合平台的終極防禦武器。' },
+                { id: '7-3', label: '極高轉換成本 (Switching Cost)', prompt: '護城河：轉換成本。客戶一旦導入系統，數據與流程被深度綁定，換競品將面臨巨大痛苦。', desc: '企業級 ERP 或 SaaS 軟體讓客戶離不開的秘密。' },
+                { id: '7-4', label: '規模經濟與成本優勢', prompt: '護城河：絕對成本優勢。透過龐大採購量或自動化，將單位成本壓到對手流血也跟不上的地步。', desc: '零售巨頭與製造代工廠的生存鐵律。' },
+                { id: '7-5', label: '獨家排他性數據庫', prompt: '護城河：數據霸權。累積無法被公開爬取的獨家行業數據，讓 AI 模型精準度永遠領先。', desc: 'AI 新創與資料分析公司最核心的無形資產。' },
+                { id: '7-6', label: '先行者優勢 (First Mover)', prompt: '護城河：先行者優勢。率先衝入藍海，佔據消費者心智與最好通路，後進者只能撿剩下的。', desc: '在新興市場快速插旗，建立品牌認知。' },
+                { id: '7-7', label: '法規與特許牌照', prompt: '護城河：政府特許護城河。取得極難申請的醫療認證或金融牌照，建立合法且無敵的政策高牆。', desc: 'Fintech, 醫療器材與特種行業的最強壁壘。' },
+                { id: '7-8', label: '強勢品牌溢價力', prompt: '護城河：品牌信仰。賣的是認同感，享有極高品牌溢價且消費者對價格不敏感。', desc: '奢侈品、Apple 或具有粉絲文化的 D2C 品牌。' },
+                { id: '7-9', label: '獨家通路與排他協議', prompt: '護城河：通路壟斷。與關鍵通路簽署排他協議，或掌握獨家關鍵原物料，掐住對手咽喉。', desc: '實體零售或依賴稀缺資源產業的霸道戰術。' },
+                { id: '7-10', label: '生態系綁定 (Ecosystem)', prompt: '護城河：封閉生態系。提供無縫串聯的軟硬體生態，讓客戶陷入「全家桶」舒適圈。', desc: '蘋果全家桶或微軟 Office 365 的戰略思維。' },
+                { id: '7-11', label: '明星團隊與行業人脈', prompt: '護城河：無法複製的團隊。創辦人自帶頂尖政商關係與成功出場經驗，是最大的不公平優勢。', desc: '早期沒有產品時，說服天使投資人的唯一理由。' },
+                { id: '7-12', label: '隱性知識 (Trade Secrets)', prompt: '護城河：營業秘密 (Know-how)。不申請專利以免公開，將配方或製程拆分保密的隱性知識。', desc: '如可口可樂配方或台積電良率控制的秘密。' },
+                { id: '7-13', label: '降維打擊的商業模式', prompt: '護城河：降維打擊。用完全不同維度的商業模式（如硬體免費靠軟體賺錢），讓對手無法反擊。', desc: '破壞式創新的精髓，改變遊戲規則。' },
+                { id: '7-14', label: '超高用戶黏著/社群狂熱', prompt: '護城河：社群狂熱。擁有會自發護航、推廣的死忠教徒社群，是最強的免費行銷部隊。', desc: 'Web3 項目或新世代偶像品牌的核心競爭力。' },
+                { id: '7-15', label: '法務與專利地雷陣', prompt: '護城河：專利防禦。在核心專利周邊佈滿防禦性地雷，任何對手想繞過都會面臨極高訴訟風險。', desc: '成熟科技巨頭用來拖垮競爭者的法律戰術。' }
             ],
-            c8_audiences: [
-                { id: '8-1', label: '職業法官 (一審)', prompt: '目標受眾：一審地方法院的職業法官。案件量龐大，請直接給出事實、證據清單與法條涵攝，減少空泛的情緒抒發，重點在於建立清晰的客觀事實輪廓。', desc: '講求效率與證據，不愛看廢話的第一線裁判者。' },
-                { id: '8-2', label: '上級審法官 (二/三審)', prompt: '目標受眾：高等或最高法院法官。針對「原審判決違背法令」或「採證違法」進行極度深度的法理探討，大量引用最高法院近期決議與權威學說。', desc: '重視法理邏輯、判決一致性與程序正義的法學權威。' },
-                { id: '8-3', label: '國民法官 (素人)', prompt: '目標受眾：沒有法律背景的國民法官。請將艱澀的法條轉化為白話文，搭配生活化的比喻與圖表，並適度加入情感共鳴，喚起他們樸素的正義感。', desc: '容易受法庭氛圍、道德情感與直覺影響的素人裁判者。' },
-                { id: '8-4', label: '公訴檢察官', prompt: '目標受眾：蒞庭的公訴檢察官。在書狀中暗示我方已掌握其起訴邏輯的致命破綻，給予壓力；或在協商時遞出橄欖枝，提供能讓他順利結案的下台階。', desc: '法庭上的直接對手，同時也是決定能否認罪協商的關鍵人物。' },
-                { id: '8-5', label: '偵查檢察官', prompt: '目標受眾：正在偵辦案件的檢察官。提供對我方有利的線索與證據清單，引導其心證認為「本案純屬民事糾紛」或「無繼續偵查之必要」，力求不起訴處分。', desc: '決定案件是否起訴的守門員，爭取在偵查階段就將案件結案。' },
-                { id: '8-6', label: '警察/調查局人員', prompt: '目標受眾：第一線辦案的警調人員。陪同做筆錄時，用專業且堅定的態度阻止其誘導訊問，並適時提交對當事人有利的客觀證據，避免警方形成先入為主的偏見。', desc: '掌握案發第一手證據的執法人員，需防範其違法取證。' },
-                { id: '8-7', label: '對造律師', prompt: '目標受眾：敵方律師。在律師函或談判桌上，展現我方強大的法理底蘊與證據準備，字裡行間透出「如果打官司你一定輸，不如早點和解」的極限施壓。', desc: '懂法律的內行人，只能用更強大的法律邏輯與底牌來威懾。' },
-                { id: '8-8', label: '己方當事人 (個人)', prompt: '目標受眾：焦慮且不懂法律的一般當事人。請用安定人心、白話且具體的方式，向他分析目前的訴訟策略、可能花費的成本與最壞的敗訴風險。', desc: '需要律師提供情緒價值與明確指引的無助委託人。' },
-                { id: '8-9', label: '己方當事人 (企業高管)', prompt: '目標受眾：企業老闆或法務長。他們在乎的是商業利益。請用 ROI 的概念分析訴訟的成本效益，並提供停損點建議與公關危機防範指南。', desc: '理性、注重數字與公司聲譽的商業決策者。' },
-                { id: '8-10', label: '敵性證人', prompt: '目標受眾：準備在法庭上對我方做出不利證詞的敵性證人。設計陷阱題，用封閉式問題(是或否)將其逼入死角，迫使其在法官面前暴露說謊或記憶模糊的破綻。', desc: '需要在法庭上無情摧毀其可信度的目標。' },
-                { id: '8-11', label: '友性證人', prompt: '目標受眾：對我方有利的友性證人。準備主詰問提綱，用開放式問題引導他們流暢地說出對我們有利的故事，並提前為他們進行防禦敵方盤問的模擬特訓。', desc: '需要引導其穩定發揮、強化我方論述的強力助攻手。' },
-                { id: '8-12', label: '專家證人/鑑定人', prompt: '目標受眾：醫院、車鑑會或專業機構的鑑定人。擬定用詞極度科學精確的「鑑定函詢問題」，引導他們針對特定的傷勢角度或物理現象給出對我方有利的科學結論。', desc: '擁有法庭上絕對專業權威的公正第三方。' },
-                { id: '8-13', label: '媒體記者/社會大眾', prompt: '目標受眾：嗜血的媒體與網路鄉民。撰寫不違反偵查不公開、但能有效引導輿論風向、捍衛當事人無罪推定的新聞公關稿或聲明啟事。', desc: '能形成強大社會壓力、影響法官心證的法庭外力量。' },
-                { id: '8-14', label: '調解/仲裁委員', prompt: '目標受眾：希望雙方息事寧人的調解或仲裁委員。列出雙方的痛點、合理的賠償金額試算與退讓空間，展現我方願意解決問題的最大誠意，爭取委員同情。', desc: '掌握紛爭解決捷徑、看重情理法平衡的和事佬。' },
-                { id: '8-15', label: '家事調查官', prompt: '目標受眾：評估監護權歸屬的家事調查官。整理出對我方有利的親職能力、穩定經濟收入證據，以及對方不適任、有家暴或疏忽照顧的具體失職事蹟。', desc: '決定未成年子女最終去向的最關鍵評估者。' },
-                { id: '8-16', label: '觀護人/監獄官', prompt: '目標受眾：評估假釋或緩刑的觀護人。強調被告的深切悔意、已積極賠償被害人、擁有穩定的家庭支持系統與極低的再犯可能性。', desc: '決定受刑人能否提早重獲自由的考核者。' },
-                { id: '8-17', label: '檢舉人/吹哨者', prompt: '目標受眾：手中握有核彈級證據的內部吹哨者。向其保證絕對的保密義務、說明證人保護法的機制，並指導其如何合法且安全地擷取關鍵證據。', desc: '揭發企業弊案或貪污案最關鍵的內部突破口。' },
-                { id: '8-18', label: '股東/董事會', prompt: '目標受眾：關注公司獲利的股東。針對衍生性訴訟或掏空案，分析案件對公司營運的實質損害、高管的背信責任與後續追討資產的法律行動。', desc: '決定公司是否對違法董事提起訴訟的最高權力機構。' },
-                { id: '8-19', label: '勞工局/主管機關', prompt: '目標受眾：處理勞資爭議的行政官員。提供打卡紀錄、薪資單與勞基法條文，論證資方確實有違法解雇或欠薪之事實，請求行政裁罰以施壓。', desc: '站在勞工保護立場、擁有行政處罰權的執法者。' },
-                { id: '8-20', label: '國稅局/行政機關', prompt: '目標受眾：查稅的稅務員。針對逃漏稅爭議，提供資金流向、發票憑證與合法節稅(實質課稅原則)的法規依據進行行政救濟答辯。', desc: '掌握國家稅收大權、要求嚴格舉證的行政官僚。' },
-                { id: '8-21', label: '保險理賠審核員', prompt: '目標受眾：保險公司理賠部。提供肇事責任的精準拆解、醫療單據與失能診斷書，用無懈可擊的因果關係說服他們全額支付理賠金。', desc: '精算風險、尋找拒賠理由的金融機構守門員。' },
-                { id: '8-22', label: '醫院法務/醫審會', prompt: '目標受眾：處理醫療糾紛的醫事鑑定委員。以醫學常規與期刊論文為武器，質疑手術過程中的過失、延誤治療或未盡告知義務的瑕疵。', desc: '醫醫相護體系下，必須用極度專業才能攻破的醫療權威。' },
-                { id: '8-23', label: '車鑑會委員', prompt: '目標受眾：交通事故鑑定委員。提供路權分析、煞車痕換算公式與絕對路權的法規應用，爭取對我方最有利的肇事主次因比例認定。', desc: '主宰車禍案件賠償比例命脈的交通工程專家。' },
-                { id: '8-24', label: '跨國律師團隊', prompt: '目標受眾：合作的國外律師。使用精確的英文法律術語，清楚解釋台灣的法律規定、管轄權爭議與協助跨國取證的需求，確保跨境訴訟策略一致。', desc: '處理國際貿易糾紛或跨國遺產案的重要協作夥伴。' },
-                { id: '8-25', label: '法務助理/實習律師', prompt: '目標受眾：律所內部的助理。給予極度明確、不容出錯的指令，要求其將目前的雜亂資料整理成附有頁碼索引的卷宗、判決檢索表或書狀初稿。', desc: '律師的手腳，需要被清楚指引方向的法務新血。' }
+            c8_risk_management: [
+                { id: '8-1', label: '市場需求不如預期', prompt: '風險控管：市場冷淡風險。坦承偽需求風險，提出透過小規模 MVP 測試與快速樞紐轉換 (Pivot) 的備案。', desc: '面對市場接受度不明的創新產品。' },
+                { id: '8-2', label: '法規與政策變動地雷', prompt: '風險控管：政策法規風險。預判可能加嚴的隱私權或特許法規，確保架構具備合規彈性。', desc: '涉及個資、醫療、金融等高度監管領域。' },
+                { id: '8-3', label: '競爭巨頭複製抄襲', prompt: '風險控管：巨頭輾壓風險。針對「Google也做怎麼辦」提出我們在垂直領域的專注度與獨家資源防禦。', desc: '應對大企業挾資源優勢的潛在威脅。' },
+                { id: '8-4', label: '核心技術研發失敗', prompt: '風險控管：技術難產風險。誠實評估技術無法突破的可能，設定明確停損點與次佳替代方案。', desc: '深科技或生技新創必備的風險評估。' },
+                { id: '8-5', label: '資金斷鏈與融資寒冬', prompt: '風險控管：現金流斷裂風險。考量總經不佳情境，提出迅速裁員進入「蟑螂模式」續命的底線計畫。', desc: '展現創辦人對現金流危機的應變能力。' },
+                { id: '8-6', label: '核心團隊離職/內鬨', prompt: '風險控管：團隊解體風險。說明已簽署股權綁定 (Vesting) 與競業禁止協議，建立標準化營運制度。', desc: '消除投資人對「人治」風險的疑慮。' },
+                { id: '8-7', label: '供應鏈斷鏈與原料飆漲', prompt: '風險預防：供應鏈風險。提出多元化第二供應商 (Dual Sourcing) 及成本轉嫁的定價能力。', desc: '硬體製造或依賴實體物流的產業必備。' },
+                { id: '8-8', label: '獲客成本 (CAC) 失控', prompt: '風險預防：行銷失效風險。若廣告成本飆升，提出轉向 SEO、口碑裂變或 B2B 結盟等零成本獲客對策。', desc: '應對數位廣告紅利消失的備案。' },
+                { id: '8-9', label: '資安外洩與駭客攻擊', prompt: '風險預防：資安核彈風險。承諾導入 ISO27001 認證、定期滲透測試，並投保資安險應對索賠。', desc: 'SaaS 服務與處理大量會員個資的平台。' },
+                { id: '8-10', label: '匯率波動與經濟衰退', prompt: '風險預防：總經風險。跨國業務透過外匯避險，並論證產品屬「口紅效應」剛需，衰退期能逆勢成長。', desc: '針對出海擴張或易受景氣循環影響的產品。' },
+                { id: '8-11', label: '併購退場 (M&A) 失敗', prompt: '退場機制：被併購失敗風險。若賣給大廠破局，我們仍具備獨立產生現金流的能力，可持續營運。', desc: '確保公司具備自我造血能力，不只靠被收購。' },
+                { id: '8-12', label: 'IPO 資本市場緊縮', prompt: '退場機制：上市遙遙無期。若股市低迷無法 IPO，規劃引入後期 PE 資金進行老股轉讓確保流動性。', desc: '給予早期投資人清晰的替代退場路徑。' },
+                { id: '8-13', label: '專利侵權與法律訴訟', prompt: '風險預防：專利流氓攻擊。已完成 FTO 檢索確認無侵權疑慮，並預留法務儲備金應對潛在訴訟。', desc: '科技硬體或專利密集型產業必備。' },
+                { id: '8-14', label: '公關危機與品牌炎上', prompt: '風險預防：社群炎上風險。建立 24 小時內回應的危機處理 SOP，並設立防火牆避免延燒母品牌。', desc: '面對高度依賴網路聲量的 B2C 品牌。' },
+                { id: '8-15', label: '大客戶流失 (集中度高)', prompt: '風險預防：客戶過度集中風險。坦承單一客戶佔比過高，保證本輪資金將全力拓展長尾市場稀釋風險。', desc: 'B2B 企業常見的營收健康度隱憂。' }
             ],
-            c9_tones: [
-                { id: '9-1', label: '客觀中立 (法庭用語)', prompt: '語氣設定：不帶任何個人主觀情感。使用絕對精準、不含糊的法庭專用術語與三段論法，讓證據與法條自己說話，展現高度的專業性。' },
-                { id: '9-2', label: '嚴密防禦 (滴水不漏)', prompt: '語氣設定：步步為營，字斟句酌。確保寫出來的每一句話都不會被敵方律師抓住語病或拿來大作文章，防禦屬性點滿。' },
-                { id: '9-3', label: '步步進逼 (攻擊性)', prompt: '語氣設定：語氣犀利、咄咄逼人。帶著強烈的攻擊性與壓迫感，不斷將對手書狀中的邏輯漏洞與謊言撕裂放大，毫不留情。' },
-                { id: '9-4', label: '溫和同理 (被害人視角)', prompt: '語氣設定：充滿溫度與包容力。深刻且細膩地描繪被害人所承受的巨大身心創傷與恐懼，試圖引發法官與社會大眾的深層共鳴與同情。' },
-                { id: '9-5', label: '邏輯斬斷 (理工思維)', prompt: '語氣設定：如工程師除錯般冷酷。用純粹的數學邏輯、物理公式與時間差，直接斬斷對手編織的因果關係鏈條，不留情感餘地。' },
-                { id: '9-6', label: '權威指導 (專家姿態)', prompt: '語氣設定：居高臨下的專家視角。用毋庸置疑的科學數據與學理依據，宛如教授在批改考卷般，直接宣判對手主張的荒謬與無知。' },
-                { id: '9-7', label: '白話說理 (國民法官)', prompt: '語氣設定：放下律師的高傲。將極度艱澀的法律概念，轉化為市井小民都能瞬間秒懂、甚至拍案叫絕的生動生活比喻。' },
-                { id: '9-8', label: '悲情求饒 (減刑策略)', prompt: '語氣設定：放下身段。極度誠懇地展現被告的悔意、身不由己的苦衷與身世的悲慘，懇求法院法外施恩、給予自新的機會。' },
-                { id: '9-9', label: '諷刺荒謬 (高級酸)', prompt: '語氣設定：不用髒字，但用高級的嘲諷與黑色幽默。將對手說詞中違背常理的部分放大到極致，凸顯其說謊不打草稿的荒謬可笑。' },
-                { id: '9-10', label: '抽絲剝繭 (偵探解謎)', prompt: '語氣設定：帶著懸疑與推理的節奏。帶領法官從微小的線索與金流開始，一步步推導出隱藏在背後、令人震驚的犯罪真相。' },
-                { id: '9-11', label: '堅定無畏 (捍衛清白)', prompt: '語氣設定：語氣鏗鏘有力、正氣凜然。展現絕對的自信與捍衛當事人清白的鋼鐵意志，對不實指控表達最強烈的抗議與不妥協。' },
-                { id: '9-12', label: '商業冷酷 (利益算計)', prompt: '語氣設定：在商言商。只談數字、違約金、損害賠償與商業利益，完全剝除道德綁架，專注於為客戶進行止損與利益最大化。' },
-                { id: '9-13', label: '大局觀 (社會影響力)', prompt: '語氣設定：拉高論述層次。探討本案判決將對未來的社會風氣、產業規則或人權保障產生多麼深遠的歷史指標意義，賦予案件神聖使命。' },
-                { id: '9-14', label: '無奈妥協 (調解語氣)', prompt: '語氣設定：展現「我們已經退讓很多了，為了大家好不如各退一步」的無奈與誠懇。語氣柔軟但守住底線，旨在促成雙方和解。' },
-                { id: '9-15', label: '懷疑論者 (質疑一切)', prompt: '語氣設定：對檢方提出的每一份證據、每一份筆錄都抱持極度懷疑的態度，瘋狂挑刺，要求達到絕對的「超越合理懷疑」標準。' },
-                { id: '9-16', label: '學術探討 (法理深度)', prompt: '語氣設定：宛如法學期刊論文。使用深度的法學理論、外國立法例與最高法院近期判例，將案件爭點昇華為法學殿堂的教義辯論。' },
-                { id: '9-17', label: '緊急急迫 (保全證據)', prompt: '語氣設定：刻意營造出「若鈞院不立刻採取行動扣押，將造成不可挽回之損害或脫產」的極度急迫感與危機感。' },
-                { id: '9-18', label: '委屈受害 (推卸責任)', prompt: '語氣設定：強調被告其實也是被體制、被長官或被詐騙集團高層欺騙的不知情受害者，將犯罪焦點成功轉移至真正的幕後黑手。' },
-                { id: '9-19', label: '嚴厲指責 (不耐煩)', prompt: '語氣設定：對檢方或對手律師不斷提出毫無根據的延滯訴訟手段、或鬼打牆的無意義主張，表達出明顯的不耐與嚴厲的指責。' },
-                { id: '9-20', label: '道德制高點 (正義感)', prompt: '語氣設定：站在道德的最高點。痛斥被告行為對社會善良風俗、職業倫理與基本人倫的嚴重踐踏，呼籲法院應予以嚴懲。' },
-                { id: '9-21', label: '安撫信任 (當事人溝通)', prompt: '語氣設定：專門用來與焦慮的當事人溝通。語氣溫和、肯定，建立「交給我，你放心，天塌下來律師幫你頂」的絕對安全感。' },
-                { id: '9-22', label: '官僚合規 (公文書)', prompt: '語氣設定：完全符合政府機關文書往來的官樣文章語氣。四平八穩，充滿法條引據，確保行政程序上的絕對無瑕疵。' },
-                { id: '9-23', label: '大膽假設 (沙盤推演)', prompt: '語氣設定：在律師團隊內部會議時使用。用語大膽、充滿想像力，針對案情提出各種看似天馬行空但極有可能存在的假說與陰謀論。' },
-                { id: '9-24', label: '談判施壓 (極限施壓)', prompt: '語氣設定：在律師函中展現強大武力。清楚列出對方若不妥協將面臨的鉅額賠償、商譽損失與刑事牢獄之災，進行不見血的極限施壓。' },
-                { id: '9-25', label: 'AI 法律機器人 (純邏輯)', prompt: '語氣設定：作為純粹的工具。完全摒棄人類情感與修辭，以最高效、最結構化、條列式的方式輸出純粹的法律分析結果。' }
+            c9_marketing_growth: [
+                { id: '9-1', label: 'PLG (產品驅動增長)', prompt: '增長策略：Product-Led Growth (PLG)。將產品打造成最好業務員，透過極致體驗與內建病毒分享機制實現用戶裂變。', desc: '如 Slack, Notion 依賴產品自發傳播的模式。' },
+                { id: '9-2', label: 'SLG (業務銷售驅動)', prompt: '增長策略：Sales-Led Growth (SLG)。針對高客單價企業客戶，建立配備 CRM 的直銷部隊，主打高層破冰與客製化。', desc: '傳統但高轉換的 B2B 企業級銷售打法。' },
+                { id: '9-3', label: '內容行銷與 SEO 護城河', prompt: '增長策略：Inbound Marketing。建立權威部落格與白皮書，透過長尾關鍵字 SEO 獲取源源不絕的免費精準流量。', desc: '建立長期信任感與低成本獲客的最佳途徑。' },
+                { id: '9-4', label: 'KOL 與微網紅矩陣', prompt: '增長策略：微網紅矩陣行銷。精準投放數百位高轉換率的微網紅，透過真實開箱體驗在垂直社群形成洗版效應。', desc: '比大型代言更具成本效益與信任度的操作。' },
+                { id: '9-5', label: '社群裂變與推薦計畫', prompt: '增長策略：Viral Referral 裂變。設計無法抗拒的邀請獎勵機制，將舊客戶轉化為超級推銷員，壓低綜合獲客成本。', desc: '利用使用者人際網路進行指數級增長。' },
+                { id: '9-6', label: 'B2B 策略結盟與搭售', prompt: '增長策略：異業結盟 (Partnership)。與行業巨頭簽訂搭售 (Bundle) 協議，直接「洗劫」他們龐大的既有客戶名單。', desc: '站在巨人肩膀上快速擴張市佔率。' },
+                { id: '9-7', label: '線下實體活動與展會', prompt: '增長策略：線下地推與展會。針對重決策 B2B，參與大型展會與閉門晚宴，建立無法被數位行銷取代的信任感。', desc: '傳統產業與硬體設備不可或缺的拓客方式。' },
+                { id: '9-8', label: '免費試用/ Freemium 漏斗', prompt: '增長策略：免費增值漏斗。用免費版大量獲取流量，在用戶體驗到「Aha Moment」時精準跳出付費解鎖視窗。', desc: '降低使用者試錯成本的強大吸客引擎。' },
+                { id: '9-9', label: '全通路整合行銷 (Omnichannel)', prompt: '增長策略：Omnichannel 全通路。打通線上電商、Line 官方帳號與線下門市數據，提供無縫的極致購物體驗。', desc: '現代零售業必須具備的 OMO 虛實融合戰略。' },
+                { id: '9-10', label: '社群營運與造神運動', prompt: '增長策略：社群造神。建立專屬社團，創辦人親自互動，培養願意幫忙抵禦負評的鐵粉死士。', desc: '打造品牌宗教感，提升長期復購率。' },
+                { id: '9-11', label: '飢餓行銷與稀缺性操作', prompt: '增長策略：FOMO 飢餓行銷。控制產能或發行限量版，利用倒數計時創造極度稀缺感，引發搶購恐慌。', desc: '潮牌、球鞋或限量 NFT 常用的炒作手法。' },
+                { id: '9-12', label: '資料驅動精準重定向', prompt: '增長策略：Retargeting 精準投放。利用第一方數據，針對放棄購物車的猶豫客進行全網追蹤與折扣誘惑。', desc: '挽回流失率、提升廣告 ROAS 的必備技術。' },
+                { id: '9-13', label: '品牌聯名與跨界碰撞', prompt: '增長策略：跨界聯名 (Crossover)。尋找調性反差但受眾互補的品牌推出限量款，互相獲取粉絲流量並創造話題。', desc: '打破同溫層、快速獲取新客群的行銷捷徑。' },
+                { id: '9-14', label: '公關操作與議題設定', prompt: '增長策略：PR 議題設定。主動創造具高度探討價值的新聞議題，讓主流媒體爭相免費報導，獲得高曝光。', desc: '不花廣告費也能獲得全網關注的高端操作。' },
+                { id: '9-15', label: '地推部隊與游擊戰', prompt: '增長策略：街頭游擊戰。在對手門店周圍派發傳單、辦快閃，用傳統但粗暴有效的人海戰術搶奪下沉市場。', desc: '最接地氣、直接接觸消費者的地面作戰。' }
             ],
-            c10_formats: [
-                { id: '10-1', label: '民事起訴狀/答辯狀', prompt: '輸出格式：請模擬台灣法院標準的「民事起訴狀/答辯狀」格式，包含：訴之聲明、事實及理由、證據清單。' },
-                { id: '10-2', label: '刑事告發/告訴狀', prompt: '輸出格式：請模擬「刑事告訴狀」格式，包含：被告基本資料(若知)、犯罪事實(人時地事物)、所犯法條與證據清單。' },
-                { id: '10-3', label: '刑事辯護意旨狀', prompt: '輸出格式：請模擬「刑事辯護意旨狀」格式，針對起訴書的指控，條列式展開無罪或罪輕之辯護理由與法理依據。' },
-                { id: '10-4', label: '爭點整理狀 (表格)', prompt: '輸出格式：請使用 Markdown 表格，產出法院審理用的「爭點整理狀」，分欄列出「兩造不爭執事項」與「兩造爭執事項(爭點)」。' },
-                { id: '10-5', label: '上訴理由狀/答辯狀', prompt: '輸出格式：請模擬「上訴理由狀」格式，開頭必須明確指出原審判決在「認事用法」或「採證」上違背法令之具體謬誤處。' },
-                { id: '10-6', label: '聲請調查證據狀', prompt: '輸出格式：請模擬「聲請調查證據狀」格式，包含：待證事實、聲請調查之證據名稱(如傳喚某人、調閱某監視器)及調查之必要性。' },
-                { id: '10-7', label: '法律意見書 (Legal Opinion)', prompt: '輸出格式：請輸出給企業客戶的正式「法律意見書」。包含：背景事實、爭點分析、適用法規、結論與具體風險規避建議。' },
-                { id: '10-8', label: '律師函/存證信函', prompt: '輸出格式：請模擬郵局「存證信函」或正式「律師函」格式。語氣嚴厲，包含表明代理意旨、客觀違約事實與限期出面解決之催告。' },
-                { id: '10-9', label: '契約/保密協議 (NDA)', prompt: '輸出格式：請草擬一份合約或保密協議 (NDA) 的核心條款。必須包含：標的定義、權利義務、保密期限、違約罰則與管轄法院。' },
-                { id: '10-10', label: '閱卷摘要報告 (Markdown)', prompt: '輸出格式：請將長篇卷宗濃縮為結構化的 Markdown 摘要報告。善用 H2/H3 標題，提煉出各方說法的核心摘要與時間軸。' },
-                { id: '10-11', label: '證據對照表 (Excel/CSV)', prompt: '輸出格式：請將證據清單轉化為可貼入 Excel 的 CSV 格式 (逗號分隔)，欄位需包含：編號、證物名稱、待證事實、證明力評估。' },
-                { id: '10-12', label: '交互詰問提綱 (Q&A)', prompt: '輸出格式：請產出針對敵性證人的交互詰問提綱。採用 Q&A 樹狀格式，並註明假如證人回答「是」或「否」時的下一步追問戰術。' },
-                { id: '10-13', label: '法庭辯論意旨草稿', prompt: '輸出格式：請撰寫一篇供律師在言詞辯論終結前朗讀的「辯論意旨口語草稿」，情緒要飽滿、鏗鏘有力，並在 3 分鐘內講完核心論點。' },
-                { id: '10-14', label: '和解書/調解筆錄', prompt: '輸出格式：請草擬一份「和解書」草案。條款必須涵蓋：賠償金額與給付方式、撤回所有民刑事告訴、保密條款與拋棄其餘請求權。' },
-                { id: '10-15', label: '媒體公關澄清聲明', prompt: '輸出格式：請撰寫一篇針對媒體與社會大眾的「澄清聲明稿」。第一段定調捍衛清白，次段澄清客觀事實，末段呼籲回歸司法審判。' },
-                { id: '10-16', label: '內部案件移交 Memo', prompt: '輸出格式：請撰寫一份給所內其他律師的「案件移交備忘錄 (Memo)」。明確指出目前進度、法官心證傾向、以及下個庭期必須完成的 Action Items。' },
-                { id: '10-17', label: '投資/併購 DD 報告', prompt: '輸出格式：請輸出法律盡職調查 (Due Diligence) 報告的摘要版。列出該企業在勞資、合約、智財或潛在訴訟上的「重大紅燈風險 (Red Flags)」。' },
-                { id: '10-18', label: '案情時序圖 (Mermaid)', prompt: '輸出格式：請使用 Mermaid.js 語法，繪製出帶有精確時間點與事件節點的「案件時間軸 (Timeline)」，幫助視覺化案發經過。' },
-                { id: '10-19', label: '人物關係圖 (Mermaid)', prompt: '輸出格式：請使用 Mermaid.js 的 `graph TD` 語法，繪製出包含金流、親屬關係與共犯結構的複雜「人物關係網路圖」。' },
-                { id: '10-20', label: '決策樹狀圖 (Mermaid)', prompt: '輸出格式：請使用 Mermaid.js 語法繪製訴訟策略的「決策樹 (Decision Tree)」，展示如果抗辯 A 失敗，接下來退保抗辯 B 的路徑圖。' },
-                { id: '10-21', label: '懶人包/簡報大綱', prompt: '輸出格式：請將數萬字的案情，極度濃縮為 5 張投影片(Slide)份量的簡報大綱，每張列出大標題與 3 個核心 Bullet points。' },
-                { id: '10-22', label: '英文法律備忘錄 (Memo)', prompt: '輸出格式：請以專業的法律英文 (Legal English) 撰寫一份跨國案件用的 Legal Memorandum，包含 Issue, Brief Answer, Facts, Discussion, Conclusion。' },
-                { id: '10-23', label: '授權書 (POA) 範本', prompt: '輸出格式：請草擬一份「特別委任授權書 (Power of Attorney)」範本，清楚界定受任人有權代為處理的特定法律行為範圍與限制。' },
-                { id: '10-24', label: '罰鍰/行政救濟訴願書', prompt: '輸出格式：請模擬「訴願書」格式。針對主管機關的行政裁罰，論述其違反比例原則或裁量濫用，請求撤銷原處分。' },
-                { id: '10-25', label: '純文字無格式 (複製用)', prompt: '輸出格式：不要任何 Markdown 標記、粗體或表格框線。請直接輸出最純粹的換行純文字，方便我直接貼入 Word 中套用律所的公版格式。' }
+            c10_market_analysis: [
+                { id: '10-1', label: 'TAM/SAM/SOM 市場規模', prompt: '市場分析模型：TAM/SAM/SOM 模型。由上而下推導出總潛在市場、可服務市場，及我們三年內能吃下的可獲得市場規模。', desc: '評估市場天花板與務實市佔目標的經典漏斗。' },
+                { id: '10-2', label: '波特五力分析 (5 Forces)', prompt: '市場分析模型：波特五力分析。全面檢視現有競爭者、潛在進入者、替代品威脅，以及對供應商與買方的議價能力。', desc: '評估產業整體利潤率與競爭激烈程度的框架。' },
+                { id: '10-3', label: 'PESTEL 總體環境掃描', prompt: '市場分析模型：PESTEL 模型。從政治、經濟、社會、技術、環境與法律等維度，論證大環境如何迫切需要這項產品。', desc: '掌握總體趨勢，證明順應時代潮流的分析法。' },
+                { id: '10-4', label: 'SWOT 與 TOWS 矩陣', prompt: '市場分析模型：SWOT 與 TOWS 矩陣。不僅盤點優勢劣勢，更進一步推演出「優勢抓機會(SO)」、「劣勢防威脅(WT)」等具體戰略。', desc: '將靜態盤點轉化為動態行動策略的強大工具。' },
+                { id: '10-5', label: '競品二維定位圖 (Matrix)', prompt: '市場分析模型：競品二維十字定位圖。找出關鍵決策維度，將對手散佈其中，並將我們標記在缺乏競爭者的藍海象限。', desc: '視覺化呈現差異化定位與競爭真空區的最佳圖表。' },
+                { id: '10-6', label: '價值鏈分析 (Value Chain)', prompt: '市場分析模型：波特價值鏈分析。拆解產業環節，指出傳統模式在哪裡浪費利潤，而我們如何重塑價值鏈創造優勢。', desc: '找出降低成本或提升附加價值切入點的利器。' },
+                { id: '10-7', label: 'STP 目標市場定位', prompt: '市場分析模型：STP 框架。說明如何細分市場(S)，精準鎖定目標受眾(T)，並在他們腦海中建立無可取代的品牌定位(P)。', desc: '行銷策略的基石，確保資源精準投放。' },
+                { id: '10-8', label: '產品生命週期 (PLC)', prompt: '市場分析模型：產品生命週期理論。論證該產業正處於爆發前夕的「成長期」，證明我們切入的時間點是完美的。', desc: '評估進場時機(Timing)是否恰當的指標。' },
+                { id: '10-9', label: '創新擴散模型 (Diffusion)', prompt: '市場分析模型：創新擴散理論。分析早期採用者是誰，以及跨越「死亡之谷」進入主流大眾市場的具體引爆點策略。', desc: '科技新創必備，預測新產品普及速度與障礙。' },
+                { id: '10-10', label: '安索夫矩陣 (Ansoff)', prompt: '市場分析模型：安索夫矩陣。向投資人交代本輪資金將用於「市場滲透」、「產品開發」、「市場開發」或「多角化經營」。', desc: '釐清企業成長路徑與伴隨風險的策略矩陣。' },
+                { id: '10-11', label: '藍海策略 (ERRC 矩陣)', prompt: '市場分析模型：藍海策略 ERRC 矩陣。清楚列出新模式中哪些傳統功能被【消除/減少】，哪些新價值被【提升/創造】。', desc: '擺脫紅海殺價競爭，創造全新市場空間的法則。' },
+                { id: '10-12', label: '顧客旅程痛點盤點 (CJM)', prompt: '市場分析模型：顧客旅程地圖(CJM)。掃描使用者從發現問題到售後的接觸點，放大痛點，凸顯我們產品的救贖價值。', desc: '以使用者為中心，找出體驗斷點與優化機會。' },
+                { id: '10-13', label: '魔力象限 (Gartner MQ)', prompt: '市場分析模型：(模擬) 研調機構魔力象限。評估我們在「願景完整度」與「執行力」上的表現，證明具備成為領導者的潛力。', desc: 'B2B 軟體服務用以彰顯行業地位的經典象限。' },
+                { id: '10-14', label: '底層驅動力 (Megatrends)', prompt: '市場分析模型：底層驅動力分析。探討高齡化、氣候變遷或 AI 奇點等大趨勢，證明我們的專案是順應歷史潮流的必然產物。', desc: '說服長線投資人這是一門可持續十年的好生意。' },
+                { id: '10-15', label: '競爭對手財報與流量解構', prompt: '市場分析模型：競品逆向工程。拆解對手公開財報、毛利結構與第三方流量數據，用真實數字尋找他們的防禦漏洞。', desc: '最硬核、最具說服力的真實市場情報戰。' }
             ],
-            c11_damages_sentencing: [
-                { id: '11-1', label: '財產上損害 (所受損害)', prompt: '損害/量刑分析：精算被害人因本次事件「現有財產之積極減少」(如車輛修復費、醫藥費)，並要求提供具體單據佐證。' },
-                { id: '11-2', label: '所失利益 (預期利益)', prompt: '損害/量刑分析：依據民法第216條，評估被害人依通常情形或已定計畫，本可取得但因本次事件而喪失的預期利益(如營業損失)。' },
-                { id: '11-3', label: '精神慰撫金 (非財產上)', prompt: '損害/量刑分析：綜合考量雙方的身分、地位、經濟能力與被害人受創程度，提出合理且符合法院實務判賠行情的精神慰撫金數額。' },
-                { id: '11-4', label: '懲罰性賠償金', prompt: '損害/量刑分析：檢視對方行為是否具備「故意或重大過失」，並依據消保法、公平法或智財法，請求法院判處損害額 1至3倍的懲罰性賠償。' },
-                { id: '11-5', label: '遲延利息計算', prompt: '損害/量刑分析：確認請求權發生日與催告日，精算依法應附加的法定遲延利息 (通常為年息 5%)。' },
-                { id: '11-6', label: '勞動力減損比例', prompt: '損害/量刑分析：依據醫院開立的失能診斷書，對照勞工保險失能給付標準，結合霍夫曼係數，精算被害人至 65 歲退休前的勞動能力減損總額。' },
-                { id: '11-7', label: '醫療與復健費用', prompt: '損害/量刑分析：盤點已發生之醫療費用，並依據醫師診斷證明，合理預估未來必將發生的長期復健、看護與醫療耗材費用。' },
-                { id: '11-8', label: '喪葬費用與扶養費', prompt: '損害/量刑分析：在致死案件中，精算合理範圍內的喪葬費用，以及死者對遺屬依法應負擔之扶養費損害(扣除中間利息)。' },
-                { id: '11-9', label: '違約金 (懲罰性/賠償總額)', prompt: '損害/量刑分析：定性合約中的違約金屬於「懲罰性違約金」還是「損害賠償預定額」，並向法院主張該金額過高請求依民法252條予以酌減。' },
-                { id: '11-10', label: '犯罪動機與目的', prompt: '損害/量刑分析：(刑法57條量刑因子) 剖析被告犯罪的深層動機是出於貪婪、仇恨、還是迫於無奈的生計壓力，以影響法官量刑的輕重。' },
-                { id: '11-11', label: '犯罪時所受之刺激', prompt: '損害/量刑分析：(刑法57條量刑因子) 強調被告在案發前是否遭受到被害人長期的言語霸凌、挑釁或不當刺激，致使情緒失控而犯案。' },
-                { id: '11-12', label: '犯罪之手段', prompt: '損害/量刑分析：(刑法57條量刑因子) 檢視犯罪手段是否極度殘忍、冷血、具有預謀，或是僅為一時衝動、手段尚屬溫和未造無可挽回之傷害。' },
-                { id: '11-13', label: '犯罪行為人之生活狀況', prompt: '損害/量刑分析：(刑法57條量刑因子) 描繪被告平時的生活狀況，是否為家中經濟支柱、扶養多名老幼，若入監將導致家庭破碎，懇求從輕量刑。' },
-                { id: '11-14', label: '犯罪行為人之品行', prompt: '損害/量刑分析：(刑法57條量刑因子) 調閱被告前科紀錄。若無前科，強調其「素行良好、本性不壞」；若有前科，檢方則會主攻其「素行不良、毫無悔意」。' },
-                { id: '11-15', label: '犯罪行為人之智識程度', prompt: '損害/量刑分析：(刑法57條量刑因子) 評估被告的教育程度與社會經驗，主張其因智識淺薄、法治觀念不足而遭人利用(如人頭帳戶)，爭取同情。' },
-                { id: '11-16', label: '犯罪行為人與被害人之關係', prompt: '損害/量刑分析：(刑法57條量刑因子) 分析雙方是素不相識的隨機犯案，還是長期積怨的熟人相殘，這將深刻影響法官對被告惡性的評價。' },
-                { id: '11-17', label: '犯罪行為人違反義務之程度', prompt: '損害/量刑分析：(刑法57條量刑因子) 針對具備特定身分(如保母、公務員、銀行員)的被告，嚴厲指責其嚴重違背了職業上的高度信賴與照顧義務。' },
-                { id: '11-18', label: '犯罪所生之危險或損害', prompt: '損害/量刑分析：(刑法57條量刑因子) 客觀評估該犯罪對社會治安、被害人身心造成的實質破壞程度，損害越輕微則越有減刑空間。' },
-                { id: '11-19', label: '犯罪後之態度 (和解/悔悟)', prompt: '損害/量刑分析：(刑法57條量刑因子) 這是影響量刑最關鍵的因素。強調被告犯後深感懊悔、已坦承犯行，且盡最大努力賠償被害人並取得原諒(和解)。' },
-                { id: '11-20', label: '沒收/追徵犯罪所得', prompt: '損害/量刑分析：精算被告因犯罪實質獲取的財產利益，預防檢察官超額扣押，並確保被害人日後能從被沒收的資產中聲請發還。' },
-                { id: '11-21', label: '易科罰金/易服勞役', prompt: '損害/量刑分析：全力將刑度爭取壓低在「有期徒刑六個月以下」，以符合易科罰金的要件，讓當事人得以繳納罰金免除牢獄之災。' },
-                { id: '11-22', label: '緩刑條件評估', prompt: '損害/量刑分析：檢視被告是否符合「未曾受有期徒刑以上刑之宣告」等要件，並結合犯後態度，具狀強烈懇求法院宣告緩刑。' },
-                { id: '11-23', label: '自首與自白減刑', prompt: '損害/量刑分析：確認被告是否在犯罪未被發覺前，主動向警方報案並接受裁判(自首，得減輕)，或是在偵查及審判中均坦承犯行(自白減刑條款)。' },
-                { id: '11-24', label: '累犯加重', prompt: '損害/量刑分析：檢視被告是否在受徒刑執行完畢後，五年內故意再犯有期徒刑以上之罪。若構成累犯，將面臨加重本刑至二分之一的致命打擊。' },
-                { id: '11-25', label: '商業信譽損失評估', prompt: '損害/量刑分析：在妨害名譽或營業誹謗案件中，嘗試將難以量化的「企業商譽受損、訂單流失」，轉化為具體的財務損害賠償計算模型。' }
+            c11_presentation_formats: [
+                { id: '11-1', label: 'Pitch Deck 投影片大綱', prompt: '輸出格式：以 10-15 張投影片 (Slide) 為單位的 Pitch Deck 大綱。每張 Slide 標註大標題、圖表建議與講者旁白。', desc: '適用於正式向 VC 進行募資簡報的架構。' },
+                { id: '11-2', label: '一頁式摘要 (One-Pager)', prompt: '輸出格式：極致濃縮的 One-Pager (一頁式執行摘要)。包含痛點、解法、預算與預期效益，限 500 字內。', desc: '寄給投資人快速掃描、決定是否約見面的敲門磚。' },
+                { id: '11-3', label: '正式 Markdown 企劃書', prompt: '輸出格式：排版嚴謹的標準 Markdown 商業企劃書。善用 H1-H3 標題層次、粗體標示重點數據與易讀的列點。', desc: '適合提交給銀行、政府審查或作為內部正式文件。' },
+                { id: '11-4', label: '財務預測表格 (CSV)', prompt: '輸出格式：請將未來三年的財務預估(營收、成本、毛利、營業費用、淨利)直接輸出為逗號分隔的 CSV 格式。', desc: '方便直接貼入 Excel 進行進一步的樞紐分析與建模。' },
+                { id: '11-5', label: 'Q&A 投資人質疑題庫', prompt: '輸出格式：整理一份「投資委員會最愛問的 15 個尖銳問題」與「完美防禦解答」的 Q&A 列表。', desc: '提前準備法庭攻防般的投資人 QA 環節。' },
+                { id: '11-6', label: 'Cold Email 陌生開發信', prompt: '輸出格式：撰寫發給頂級 VC 的 Cold Email。主旨吸睛，內文極短並直接丟出 Traction 數據，附上明確 CTA。', desc: '用於沒有人脈介紹時，主動出擊開發潛在投資人。' },
+                { id: '11-7', label: '募資新聞公關稿 (PR)', prompt: '輸出格式：模擬募資成功的新聞公關稿。採用倒金字塔結構，第一段寫出領投方與估值，結尾附上創辦人金句。', desc: '為公司造勢、吸引媒體免費報導與潛在人才。' },
+                { id: '11-8', label: '商業畫布表 (BMC)', prompt: '輸出格式：直接輸出「商業模式畫布 (BMC)」的九大模塊內容：客群、價值主張、通路、顧客關係、收益流等。', desc: '最經典、能一頁看懂公司全貌的商業邏輯框架。' },
+                { id: '11-9', label: '電梯簡報演講稿 (Script)', prompt: '輸出格式：3 分鐘電梯簡報 (Elevator Pitch) 逐字稿。標註停頓點、重音，開場震撼，結尾留懸念。', desc: '在極短時間內抓住投資人興趣的必備口條。' },
+                { id: '11-10', label: '多維度競爭力矩陣 (Table)', prompt: '輸出格式：Markdown 比較表格。縱軸為競爭對手，橫軸為客戶痛點指標，用打勾/分數凸顯我們的絕對優勢。', desc: '視覺化展現我方產品為何優於市場上所有競品。' },
+                { id: '11-11', label: '甘特圖專案時程 (Mermaid)', prompt: '輸出格式：使用 Mermaid.js 的 gantt 語法，輸出未來 18 個月的產品開發、擴編與行銷推廣的甘特圖。', desc: '向投資人展現團隊具備嚴謹的專案執行力。' },
+                { id: '11-12', label: 'Term Sheet 條款備忘錄草稿', prompt: '輸出格式：非約束性投資條件書 (Term Sheet) 摘要草稿。列出期望募資額、投前估值、釋出股權與董事會要求。', desc: '進入實質談判階段前，確認雙方底線的關鍵文件。' },
+                { id: '11-13', label: '使用者旅程圖 (UX Map)', prompt: '輸出格式：以表格呈現目標受眾的「使用者旅程地圖」，標示他們從發現問題到購買每個階段的情緒起伏與價值。', desc: '證明團隊極度了解消費者心理與產品體驗路徑。' },
+                { id: '11-14', label: '募資盲點自我檢核表', prompt: '輸出格式：實用的確認清單 (Checklist)，列出送出計畫書前必須再三檢查的 20 個邏輯死穴與數據合理性。', desc: '送件前的最後一道防線，避免犯下低級錯誤被秒退。' },
+                { id: '11-15', label: '純文字無格式 (草稿)', prompt: '輸出格式：不要任何 Markdown 標記或表格，直接輸出最純粹的換行純文字，方便直接貼入 Word 或美編軟體。', desc: '方便設計師或企劃人員進行後續的排版與二次編輯。' }
             ],
-            c12_defenses: [
-                { id: '12-1', label: '正當防衛', prompt: '防禦/免責事由：主張被告是面臨「現在不法之侵害」，而出於防衛自己或他人權利之必要行為，依法應阻卻違法、不罰。' },
-                { id: '12-2', label: '緊急避難', prompt: '防禦/免責事由：主張被告是為了避免自己或他人生命、身體、財產之「猝遇危難」，而不得已侵害較小法益之行為，依法阻卻違法。' },
-                { id: '12-3', label: '依法令之行為', prompt: '防禦/免責事由：主張被告的行為(如警察開槍、法警搜身)是嚴格依照法律規定執行公務，具備正當性，阻卻違法。' },
-                { id: '12-4', label: '業務上之正當行為', prompt: '防禦/免責事由：主張被告的行為(如醫師截肢、拳擊手互毆)是基於其職業業務所需的正當行為，未逾越合理範圍，阻卻違法。' },
-                { id: '12-5', label: '得被害人承諾', prompt: '防禦/免責事由：主張該侵害行為(限於可自由處分之法益，如財產、輕傷)事前已經獲得被害人真實、自願且合法的承諾，阻卻違法。' },
-                { id: '12-6', label: '精神障礙/心智缺陷 (刑19)', prompt: '防禦/免責事由：依據刑法第19條，提出精神鑑定報告，證明被告行為時因精神障礙，致「不能辨識其行為違法或欠缺依其辨識而行為之能力」，爭取無罪或減刑。' },
-                { id: '12-7', label: '未滿十四歲 (刑18)', prompt: '防禦/免責事由：確認行為人的真實年齡，若行為時未滿十四歲，依法絕對不罰(但可能面臨保護管束)；十四歲以上未滿十八歲則得減輕其刑。' },
-                { id: '12-8', label: '欠缺違法性認識 (刑16)', prompt: '防禦/免責事由：主張被告因特殊背景或客觀環境，確有正當理由「誤信其行為合法」(如外國人不諳台灣特殊法規)，爭取免除或減輕其刑。' },
-                { id: '12-9', label: '中止犯/未遂犯', prompt: '防禦/免責事由：證明被告在犯罪既遂前，因己意「己意中止」犯罪或積極防止結果發生，依法應減輕或免除其刑。' },
-                { id: '12-10', label: '消滅時效完成', prompt: '防禦/免責事由：民事最強防禦。精算時間，主張對造的請求權已經超過法定的時效期間(如侵權2年、票款3年)，被告得拒絕給付。' },
-                { id: '12-11', label: '同時履行抗辯', prompt: '防禦/免責事由：在雙務契約中，主張「一手交錢、一手交貨」。在對方未履行其對待給付前，我方有權拒絕履行自己的給付義務。' },
-                { id: '12-12', label: '不安抗辯權', prompt: '防禦/免責事由：證明對方財產顯形減少、有難以給付之虞(如瀕臨破產)，主張我方在對方提供擔保前，得拒絕先為給付。' },
-                { id: '12-13', label: '締約過失/免責條款', prompt: '防禦/免責事由：檢視合約中是否有明文約定的「免責條款」或「責任上限條款」，藉此直接封殺對方超過上限的鉅額求償。' },
-                { id: '12-14', label: '情事變更原則', prompt: '防禦/免責事由：主張簽約後發生了雙方締約時無法預料的重大變故(如戰爭、疫情導致原物料暴漲)，若要求我方履約顯失公平，請求法院增加給付或解除契約。' },
-                { id: '12-15', label: '不可抗力 (Force Majeure)', prompt: '防禦/免責事由：證明損害的發生純粹是因為天災(如颱風、地震)等非人力所能控制的不可抗力事件所致，我方毫無過失，無須負責。' },
-                { id: '12-16', label: '契約解除/終止', prompt: '防禦/免責事由：主張對方已經嚴重違約，我方已合法行使法定或約定的解除權/終止權，雙方契約關係已經消滅，自無後續違約責任可言。' },
-                { id: '12-17', label: '雙方合意免責', prompt: '防禦/免責事由：提出雙方事後的通訊紀錄或協議書，證明雙方早已就該爭議達成和解或合意免除責任，對方事後反悔提告違反誠信。' },
-                { id: '12-18', label: '第三人過失/與有過失', prompt: '防禦/免責事由：主張損害的擴大，被害人自己也有嚴重的過失(如車禍沒戴安全帽)，依民法217條請求法院減輕或免除我方的賠償金額。' },
-                { id: '12-19', label: '損益相抵', prompt: '防禦/免責事由：主張被害人因為本件事故，除了受有損害，同時也獲得了某種利益(如領取了保險金或節省了某些成本)，該利益應從賠償額中扣除。' },
-                { id: '12-20', label: '善良管理人注意義務已盡', prompt: '防禦/免責事由：證明當事人(如受任人、董事)在執行職務時，已經盡到了該職業所要求的最高標準「善良管理人注意義務」，即使發生損害亦無過失。' },
-                { id: '12-21', label: '商業判斷法則 (BJR)', prompt: '防禦/免責事由：在公司法訴訟中，主張董事的投資決策雖導致虧損，但決策當下是基於善意、無利益衝突且經過合理資訊評估，受商業判斷法則保護，免負損害賠償責任。' },
-                { id: '12-22', label: '醫療常規遵循', prompt: '防禦/免責事由：提出醫學文獻與專家證詞，證明醫師的處置完全符合當時的「臨床醫療常規」，病人死亡屬不可避免的醫療風險，無醫療過失。' },
-                { id: '12-23', label: '言論自由/合理評論', prompt: '防禦/免責事由：在妨害名譽案件中，主張該言論涉及公共利益，且為基於善意與合理查證下的「適當評論」，受憲法言論自由保障，阻卻違法。' },
-                { id: '12-24', label: '著作權合理使用', prompt: '防禦/免責事由：承認使用了他人著作，但主張是基於報導、教學、研究或戲謔仿作之目的，且轉化程度高、未影響原作品市場，構成著作權法之「合理使用」。' },
-                { id: '12-25', label: '專利先使用權', prompt: '防禦/免責事由：在專利侵權案中，證明我方在對方申請專利之前，就已經在國內善意使用該技術或完成必須的準備，依法享有不受效力拘束的先使用權。' }
+            c12_persuasion_tactics: [
+                { id: '12-1', label: '權威背書 (Social Proof)', prompt: '說服技巧：大量堆疊社會認同。自然強調已獲得的頂尖機構認證、大佬推薦與萬名付費用戶見證。', desc: '利用群眾與權威降低投資人對新創的不信任感。' },
+                { id: '12-2', label: '錯失恐懼症 (FOMO)', prompt: '說服技巧：製造稀缺性與急迫感。暗示額度即將超額認購，讓投資人產生「不投會錯過下一個獨角獸」的焦慮。', desc: '逼迫猶豫不決的投資人盡快簽下 Term Sheet 的絕招。' },
+                { id: '12-3', label: '鮮明對比與反差', prompt: '說服技巧：極端對比。將「客戶使用競品時的悲慘低效」與「使用我們產品後的完美神速」進行血淋淋的比較。', desc: '強烈凸顯產品價值的最直白溝通方式。' },
+                { id: '12-4', label: '英雄旅程的故事化', prompt: '說服技巧：套用英雄旅程。將創辦人塑造成歷經痛苦、失敗與嘲笑，最終打造出產品解決社會問題的英雄敘事。', desc: '賦予冰冷的商業計畫書動人的靈魂，讓天使投資人買單。' },
+                { id: '12-5', label: '化繁為簡的日常類比', prompt: '說服技巧：降維溝通。強制將複雜的 AI 演算法或生技製程，轉化為用「煎牛排」等阿嬤都能聽懂的日常比喻。', desc: '確保不懂技術的財務背景投資人也能瞬間秒懂。' },
+                { id: '12-6', label: '痛點放大與傷口灑鹽', prompt: '說服技巧：不要急著給解藥。殘酷且生動地描繪目標受眾目前的痛苦與損失，把焦慮感放大到極致後再拋出企劃。', desc: '證明這是一個「必須被解決」的強烈剛需 (Must-have)。' },
+                { id: '12-7', label: '數據具象化與視覺化', prompt: '說服技巧：數據具象化。不說「省下十萬小時」，改說「省下的時間足以再蓋三座台北 101」，讓數據產生震撼畫面。', desc: '讓冰冷的商業數字變得容易記憶且具備傳播力。' },
+                { id: '12-8', label: '預先反駁反對意見', prompt: '說服技巧：以退為進。主動提出投資人心裡的疑慮 (如：太容易被抄襲了吧？)，並當場給予無懈可擊的反駁。', desc: '展現思慮周全，化解投資委員會潛在的攻擊。' },
+                { id: '12-9', label: '承諾與一致性法則', prompt: '說服技巧：一致性法則。連續拋出三個投資人絕對會點頭同意的產業痛點問句，讓他們潛意識產生認同慣性。', desc: '運用心理學技巧，提升最終提案被接受的機率。' },
+                { id: '12-10', label: '沈沒成本與不可逆趨勢', prompt: '說服技巧：強調歷史車輪。論證產業已投入數千億沉沒成本，這是一輛失控的高鐵，投資人不上車就會被輾碎。', desc: '營造「順勢而為」的必然性，降低投資的風險感受。' },
+                { id: '12-11', label: '極端坦誠與透明度', prompt: '說服技巧：反向操作。刻意展現極度誠實，坦白曾犯的愚蠢錯誤與目前技術瓶頸，用極端透明度換取最深層信任。', desc: '在一片吹噓的創業圈中，以真誠打動見多識廣的老手。' },
+                { id: '12-12', label: '排比句型堆疊氣勢', prompt: '說服技巧：在願景或結論段落，連續使用三個結構相同的排比句式，情緒一次比一次強烈，將氣勢推向最高潮。', desc: '在演講或文件結尾創造令人起雞皮疙瘩的感染力。' },
+                { id: '12-13', label: '互惠與免費增值暗示', prompt: '說服技巧：互惠暗示。暗示我們不僅在募資，還能為投資人的既有投資組合 (Portfolio) 免費帶來額外資源好處。', desc: '誘之以利，讓投資人覺得這筆交易「穩賺不賠」。' },
+                { id: '12-14', label: '錨定效應 (Pricing Anchor)', prompt: '說服技巧：定價心理學。在提出估值前，巧妙植入同業近期被天價併購的「高定錨數字」，讓我們的報價顯得極具 CP 值。', desc: '談判與估值攻防戰中必備的心理戰術。' },
+                { id: '12-15', label: '願景勾勒與感官代入', prompt: '說服技巧：描繪美好終局。大量使用「想像一下...」開頭，讓決策者在腦海中親眼預見這筆投資帶來的豐碩成果。', desc: '畫一個具象且令人垂涎的大餅，促使最終的掏錢決策。' }
             ],
-            c13_procedural_stages: [
-                { id: '13-1', label: '案情初評與接案前', prompt: '程序階段：接案前評估階段。全面掃描當事人提供的零散資訊，判斷案件勝算、有無時效問題、是否涉及利益衝突，以決定是否接受委任。', desc: '篩選濾掉無勝算或高風險案件的第一道防線。' },
-                { id: '13-2', label: '寄發律師函/存證信函', prompt: '程序階段：訴訟前哨戰。透過寄發正式的律師函或存證信函，向對方表明立場、中斷時效或給予最後的和解期限。', desc: '低成本卻能產生強大心理威嚇的保全證據手段。' },
-                { id: '13-3', label: '警局/調查局初訊陪同', prompt: '程序階段：警調初訊階段。律師在場陪同，重點在於安撫當事人情緒、防止警調機關使用疲勞轟炸或誘導式提問等違法取證手段。', desc: '防範當事人在驚慌失措下說出致命自白的最危險階段。' },
-                { id: '13-4', label: '檢察官偵查階段', prompt: '程序階段：地檢署偵查階段。重點在於向檢察官提出對我方有利的證據清單與答辯狀，爭取說服檢察官做出不起訴處分。', desc: '刑事案件中，將戰火阻擋在法院大門之外的最佳時機。' },
-                { id: '13-5', label: '聲請羈押/交保庭', prompt: '程序階段：羈押審查庭。檢方聲押後，律師必須在極短時間內閱卷，並向法官強力論證被告沒有逃亡、串證之虞，爭取交保候傳。', desc: '與時間賽跑，決定當事人未來幾個月是否失去自由的生死戰。' },
-                { id: '13-6', label: '偵查終結 (起訴/不起訴)', prompt: '程序階段：偵查終結。收到起訴書後，開始擬定後續的法庭攻防大綱；或收到不起訴處分後，防範告訴人聲請再議。', desc: '刑事案件進入下一個階段的分水嶺。' },
-                { id: '13-7', label: '民事保全程序 (假扣押)', prompt: '程序階段：民事保全階段。在起訴前或同時，突襲向法院聲請假扣押或假處分，凍結對方的資產，防止其惡意脫產。', desc: '確保勝訴後拿得到錢，也是逼迫對方上談判桌的最強殺招。' },
-                { id: '13-8', label: '法院調解/鄉鎮調解', prompt: '程序階段：調解程序。進入法院實體審理前，雙方在調解委員面前進行的談判磋商，律師需拿捏底線與讓步的藝術。', desc: '快速解決紛爭、節省鉅額訴訟成本與時間的黃金機會。' },
-                { id: '13-9', label: '民/刑事第一審準備程序', prompt: '程序階段：一審準備程序。法庭攻防的熱身賽，重點在於與法官確認本案的爭點、聲請調查證據，並篩選掉沒有證據能力的資料。', desc: '決定未來法庭上可以打哪些牌、不能打哪些牌的框架制定。' },
-                { id: '13-10', label: '民/刑事第一審言詞辯論', prompt: '程序階段：一審言詞辯論。最激烈的法庭肉搏戰，包含交互詰問證人、提示物證，以及雙方針對事實與法律見解的最終辯論。', desc: '訴訟程序的核心，也是決定一審勝敗的決勝點。' },
-                { id: '13-11', label: '第一審判決後評估', prompt: '程序階段：一審判決後。收到判決書後，律師必須在 20 天的上訴不變期間內，冷靜分析敗訴原因，評估上訴翻盤的機率與成本。', desc: '考驗律師對二審實務見解熟悉度的關鍵決策期。' },
-                { id: '13-12', label: '民/刑事第二審程序', prompt: '程序階段：二審上訴階段。二審為事實審的最後機會，重點在於提出新事實、新證據，並針對一審法官的認事用法錯誤進行猛烈攻擊。', desc: '推翻不利判決、挽回頹勢的最後實體審理機會。' },
-                { id: '13-13', label: '最高法院第三審程序', prompt: '程序階段：三審法律審階段。第三審不調查事實，只審查二審判決是否「違背法令」。律師的書狀必須展現極高的法理深度與邏輯嚴密性。', desc: '極度考驗法學功底，門檻極高的學術殿堂級攻防。' },
-                { id: '13-14', label: '發回更審', prompt: '程序階段：最高法院發回更審。三審廢棄原判決發回高院重審，此時必須緊抓最高法院發回理由中的「指導棋」，針對性地補強證據。', desc: '起死回生的續命丸，迎來重新審理的曙光。' },
-                { id: '13-15', label: '再審與非常上訴', prompt: '程序階段：判決確定後的特別救濟。當發現足以推翻原判決的全新證據，或發現審判過程有重大違法時，提出的終極翻案手段。', desc: '難度極高，幾乎是不可能任務的司法奇蹟挑戰。' },
-                { id: '13-16', label: '憲法法庭/釋憲', prompt: '程序階段：憲法訴訟階段。主張法院判決所適用的法條本身違背憲法保障的人權，向大法官聲請法規範違憲審查。', desc: '超越個案，可能改變整個國家法律歷史與制度的最高維度戰場。' },
-                { id: '13-17', label: '強制執行程序', prompt: '程序階段：強制執行階段。拿著勝訴確定判決，向法院聲請查封、拍賣債務人的房產、扣押薪水，將紙上的勝訴轉化為真金白銀。', desc: '實現債權的最後一哩路，考驗追查對方隱匿資產的能力。' },
-                { id: '13-18', label: '破產/清算程序', prompt: '程序階段：破產程序。代表債權人參與破產會議，或代表債務人聲請破產/更生，在資不抵債的殘局中爭取最大比例的分配。', desc: '處理企業倒閉或個人債務危機的清道夫工作。' },
-                { id: '13-19', label: '仲裁程序 (Arbitration)', prompt: '程序階段：商務仲裁程序。跳脫冗長的法院訴訟，在專業仲裁人面前進行的閉門審理，強調保密性與商業效率。', desc: '大型跨國合約或工程履約爭議最常選擇的解紛機制。' },
-                { id: '13-20', label: '企業內部調查 (DD)', prompt: '程序階段：盡職調查 (Due Diligence) 或內部舞弊調查。在併購前夕或收到檢舉後，以律師身分進入企業內部翻閱帳冊、訪談員工，找出潛藏的法律地雷。', desc: '防患於未然，企業重大交易前的防護罩。' },
-                { id: '13-21', label: '和解談判中', prompt: '程序階段：談判磋商中。訴訟仍在進行，但雙方律師在檯面下頻繁交涉，利用法庭上的進展作為籌碼，極限施壓對方接受我方的賠償數字。', desc: '考驗律師心理戰、底線拿捏與商業談判技巧的時刻。' },
-                { id: '13-22', label: '媒體曝光與危機處理', prompt: '程序階段：公關危機爆發當下。當事人遭到媒體未審先判的抹黑，律師必須立刻擬定聲明稿，運用法律名詞震懾媒體，阻止傷害擴大。', desc: '與時間賽跑，在法律與輿論雙重戰場上的緊急損害控管。' },
-                { id: '13-23', label: '判決確定後續處理', prompt: '程序階段：判決確定後。協助當事人辦理塗銷登記、塗銷假扣押、聲請發還保證金或協助受刑人辦理入監服刑的行政準備。', desc: '案件落幕後的收尾工作，確保所有權益乾淨俐落。' },
-                { id: '13-24', label: '國家賠償協議', prompt: '程序階段：國賠協議先行程序。在向法院提起國賠訴訟前，依法必須先向肇事的政府機關提出書面協議請求。', desc: '與政府官僚體系交涉，要求國家承擔錯誤的第一步。' },
-                { id: '13-25', label: '跨國司法互助', prompt: '程序階段：跨國司法互助階段。涉及嫌犯逃亡海外、資產藏匿於避稅天堂，需透過外交或國際刑警組織管道聲請引渡或證據調查。', desc: '突破國家主權界線，處理最複雜跨國犯罪的程序。' }
+            c13_editing_focus: [
+                { id: '13-1', label: '消除冗詞與技術黑話', prompt: '編輯抓漏：啟動白話文模式。無情砍掉不必要的形容詞與技術黑話，全部替換為商業人士聽得懂的業務價值描述。', desc: '確保文案精煉，不會因為太過技術導向而趕走財務背景的 VC。' },
+                { id: '13-2', label: '邏輯斷層與矛盾抓漏', prompt: '編輯抓漏：擔任最嚴苛的審查員。交叉比對市場規模與財務預測，找出數字不一致或推論跳躍的邏輯斷層並指出。', desc: '避免在 Due Diligence 階段被查出破綻導致募資失敗。' },
+                { id: '13-3', label: '強化「Why Now」時機點', prompt: '編輯抓漏：強化「為什麼是現在？」的論述。補充近期法規變動或技術突破，證明現在是進場的唯一黃金窗口。', desc: '回答投資人「這個點子很好，但為什麼不是三年前或三年後做？」' },
+                { id: '13-4', label: '提煉 10 字以內金句', prompt: '編輯抓漏：從平淡的介紹中，幫我提煉出一句可以用在 Pitch Deck 首頁、不超過 10 個字的「超強傳播力 Slogan 金句」。', desc: '打造令人印象深刻、能在一句話內說清商業模式的記憶點。' },
+                { id: '13-5', label: '財務數據壓力測試', prompt: '編輯抓漏：對財務預測進行壓力測試。質疑毛利率是否過度樂觀，並要求補充在最悲觀情境下公司的現金流存活天數。', desc: '展現團隊不是盲目樂觀，而是具有嚴謹的財務風險意識。' },
+                { id: '13-6', label: '強化進入障礙 (Moat)', prompt: '編輯抓漏：計畫書對護城河描述太弱。請深度擴寫，補充我們在專利佈局、供應鏈鎖定或高轉換成本上的具體作為。', desc: '加固商業模式的防禦力，消除對大廠抄襲的擔憂。' },
+                { id: '13-7', label: '調整節奏與段落呼吸感', prompt: '編輯抓漏：改善視覺疲勞。將大篇幅文字磚塊強制打散，重新組織為帶有小標題、粗體字與列點的清爽排版。', desc: '提升閱讀體驗，確保大老闆有耐心看完整份企劃。' },
+                { id: '13-8', label: '統一第一人稱自信語氣', prompt: '編輯抓漏：檢查通篇語氣。消除「也許、可能」等缺乏自信的字眼，全面統ㄧ為「我們確定、數據證明」等強勢語氣。', desc: '建立強勢、可信賴且胸有成竹的創業者人設。' },
+                { id: '13-9', label: '補充缺乏的量化數據', prompt: '編輯抓漏：找出空泛的宣傳語（如：市場反應熱烈），強制要求在這些句子後補上具體的「百分比」或「金額」等數據。', desc: '用數字取代形容詞，提升商業報告的實質含金量。' },
+                { id: '13-10', label: '精煉核心團隊亮點', prompt: '編輯抓漏：團隊介紹太像流水帳。請重寫，只保留與「為什麼這群人能把這件事做成」高度相關的成功經驗或特殊人脈。', desc: '凸顯團隊的 Founder-Market Fit (創辦人與市場的契合度)。' },
+                { id: '13-11', label: '確保 MECE 框架完整性', prompt: '編輯抓漏：審視市場分析，確保內容符合麥肯錫 MECE 原則（相互獨立、完全窮盡），指出是否漏掉重要潛在市場。', desc: '提升策略分析的嚴密性，展現世界級顧問的思維水平。' },
+                { id: '13-12', label: '優化 Call to Action (CTA)', prompt: '編輯抓漏：計畫書結尾太平淡。請重新設計行動呼籲，明確給出募資期限、匯款帳戶或安排下一次深度 Demo 的引導。', desc: '臨門一腳，明確告訴投資人現在該做什麼動作。' },
+                { id: '13-13', label: '檢視競品分析的客觀性', prompt: '編輯抓漏：檢查競品分析是否過度貶低對手。請修改語氣，承認對手強大，但透過「錯位競爭」凸顯我們的絕對優勢。', desc: '展現不自大、知己知彼的成熟企業家氣度。' },
+                { id: '13-14', label: '強化社會價值與 ESG', prompt: '編輯抓漏：這份計畫書充滿銅臭味。請自然融入產品如何幫助節能減碳、促進就業或符合聯合國 SDGs 的永續效益。', desc: '迎合現代資本市場對企業社會責任 (CSR) 的高度要求。' },
+                { id: '13-15', label: '大刀闊斧刪減 30% 廢話', prompt: '編輯抓漏：這份計畫書太長了。請在絕對不遺漏核心商業價值與財務數據的前提下，無情地將總字數砍掉 30%。', desc: '淬鍊出最濃縮的精華，節省投資人寶貴的時間。' }
             ],
-            c14_editing_qa: [
-                { id: '14-1', label: '消除贅字與白話文', prompt: '編輯與優化：啟動大白話模式。無情地砍掉所有不必要的「的」、過度修飾的形容詞，將艱澀的長句切短，讓非法律背景的當事人也能一眼看懂。', desc: '提升書狀或律師函的易讀性，拒絕充滿廢話的八股文。' },
-                { id: '14-2', label: '強化法學邏輯與三段論', prompt: '編輯與優化：擔任邏輯審查員。確保文章嚴格遵守「大前提(法條) -> 小前提(事實) -> 結論」的法學三段論法，指出哪裡有涵攝錯誤或邏輯跳躍。', desc: '確保送交給法官的書狀具備無懈可擊的論理基礎。' },
-                { id: '14-3', label: '檢查法條引用正確性', prompt: '編輯與優化：法規查核。檢查文本中引用的法條項次是否正確，並確認該法條是否為現行有效之最新版本，有無遭到修法或廢止。', desc: '避免在法庭上引用舊法被法官打臉的低級錯誤。' },
-                { id: '14-4', label: '補充實務判例與字號', prompt: '編輯與優化：火力支援。這段論述太空泛了，請幫我補充至少 2 個高度相關的「最高法院具體判例字號或大法庭裁定」來作為權威背書。', desc: '大幅提升書狀說服力，用最高法院的見解壓制對手。' },
-                { id: '14-5', label: '轉換為法庭攻防語氣', prompt: '編輯與優化：戰鬥模式啟動。將原本平鋪直敘的敘述，改寫為充滿攻擊性、步步緊逼且帶有強烈質疑的法庭辯論語氣，氣勢不能輸。', desc: '將靜態的事實轉化為法庭上能震懾對手的台詞。' },
-                { id: '14-6', label: '挑出對手書狀邏輯漏洞', prompt: '編輯與優化：紅隊測試。這是對造律師寫的答辯狀，請化身為找碴專家，無情地挑出他論述中互相矛盾、違背常理或證據不足的致命死穴。', desc: '為撰寫言詞辯論意旨狀或反擊狀尋找最佳突破口。' },
-                { id: '14-7', label: '確保 MECE 爭點不漏', prompt: '編輯與優化：架構檢查。審視我方整理的爭點，確保符合麥肯錫 MECE 原則（相互獨立、完全窮盡），指出我們是否漏掉了某個關鍵的防禦陣地。', desc: '確保防禦網滴水不漏，沒有給對手留下可乘之機。' },
-                { id: '14-8', label: '精煉 10 字內爭點標題', prompt: '編輯 সাংস্কৃতিক與優化：標題黨。法官沒耐心看長文。請將這段冗長的論述，濃縮提煉成不超過 10 個字、一針見血且極具視覺衝擊力的「段落大標題」。', desc: '幫助法官在翻閱厚重卷宗時，第一眼就看到我方的核心主張。' },
-                { id: '14-9', label: '財務賠償數字壓力測試', prompt: '編輯與優化：精算查核。請像會計師一樣，重新驗算我方提出的損害賠償金額公式、折舊率與霍夫曼係數是否正確，有無浮報或算錯的瑕疵。', desc: '確保求償金額有憑有據，避免被法官認定為漫天要價而大砍。' },
-                { id: '14-10', label: '確保符合無罪推定', prompt: '編輯與優化：人權視角。檢查這份對外的公關稿或起訴書，是否有使用「未審先判、罪犯」等違反無罪推定原則的字眼，並將其替換為中立詞彙。', desc: '防範律師或檢方在媒體發言時踩到法律倫理與人權紅線。' },
-                { id: '14-11', label: '檢查毒樹果實與證據能力', prompt: '編輯與優化：證據能力審查。在引用這份筆錄或錄音前，請先以最嚴苛的標準檢視其取得過程是否有違法瑕疵？是否會被對方主張毒樹果實而排除？', desc: '在打出底牌前，先確認這張牌是不是合法的。' },
-                { id: '14-12', label: '統一第一人稱律師語氣', prompt: '編輯與優化：語氣統一。消除草稿中混亂的視角，全面統ㄧ為「本代理人認為、懇請鈞院明鑒」等堅定且專業的訴訟代理人第一人稱語氣。', desc: '確保整份書狀風格一致，展現律師團隊的專業素養。' },
-                { id: '14-13', label: '去除情緒性謾罵用語', prompt: '編輯與優化：冷靜降溫。當事人的草稿充滿了「不要臉、騙子、人渣」等情緒字眼。請將這些謾罵全部刪除，轉化為客觀陳述對方客觀違約事實的冰冷文字。', desc: '避免書狀淪為菜市場吵架，維持法庭上的高級格調。' },
-                { id: '14-14', label: '強化「為什麼是現在」時效', prompt: '編輯與優化：急迫性強化。在聲請假扣押或停止羈押的書狀中，大幅強化「如果不現在立刻裁准，將發生不可挽回之損害」的時效性與危機感論述。', desc: '說服法官立刻採取保全行動的關鍵推力。' },
-                { id: '14-15', label: '轉換為國民法官白話版', prompt: '編輯與優化：降維溝通。這段法條涵攝太過艱澀，請完全捨棄法言法語，用路邊買菜的阿嬤也能聽懂的生活比喻，重新解釋這個法律概念。', desc: '因應國民法官制度，將專業傲慢轉化為親民說理的必備技能。' },
-                { id: '14-16', label: '模擬法官打臉並給最佳解', prompt: '編輯與優化：自我否定。請先展示這份書狀最可能被法官當庭打臉的 3 個弱點，指出為何會被駁回後，再給出你修改後的「完美無懈可擊版」。', desc: '送出書狀前最殘酷但也最有效的壓力測試。' },
-                { id: '14-17', label: '中英法學術語對照', prompt: '編輯與優化：國際化。在提及重要的法學理論或專有名詞時，請務必在後方括號內附上精確的英文法學術語 (如：傳聞證據 Hearsay Evidence)。', desc: '提升涉外案件或給跨國企業客戶的法律意見書專業度。' },
-                { id: '14-18', label: '步驟化出庭行動清單', prompt: '編輯與優化：化繁為簡。將長篇大論的訴訟策略，拆解為明日開庭時，律師必須按順序執行的 5 個 Step-by-step 行動檢核清單 (Checklist)。', desc: '讓律師在緊張的法庭上能有條不紊地推進戰術。' },
-                { id: '14-19', label: '確保符合偵查不公開', prompt: '編輯與優化：合規審查。這是一份要發布給記者的聲明稿。請嚴格審視其中是否洩漏了卷證機密、證人個資，確保絕對沒有違反偵查不公開原則。', desc: '保護律師自己免受懲戒與刑事追訴的安全防線。' },
-                { id: '14-20', label: '檢查是否違反律師倫理', prompt: '編輯與優化：倫理底線。請檢視我方的策略建議，是否踩到了教唆偽證、利益衝突或協助客戶洗錢等違反律師倫理規範的紅線，並發出警告。', desc: '執業生涯的保命符，拒絕幫當事人背黑鍋。' },
-                { id: '14-21', label: '提取 500 字執行長摘要', prompt: '編輯與優化：極限濃縮。大老闆沒時間看 20 頁的法律意見書。請將所有風險與結論，極限濃縮在 500 字以內的 Executive Summary，放在文件最首頁。', desc: '為企業高管量身打造的快速決策閱讀體驗。' },
-                { id: '14-22', label: '確保前後因果不矛盾', prompt: '編輯與優化：邏輯自洽。請檢查這份 50 頁的書狀，第一章陳述的事實時間點，是否與第五章推論的因果關係產生了互相打架的致命矛盾。', desc: '長篇書狀撰寫中最容易出現、也最容易被對手抓著打的 Bug。' },
-                { id: '14-23', label: '強化客觀物證的關聯性', prompt: '編輯與優化：證據連結。這段論述全是空口說白話。請強制要求在這段文字中，插入我們已掌握的「證物附件一、附件二」來作為客觀支撐。', desc: '讓每一句主張都有證據撐腰，打造鋼鐵般的說服力。' },
-                { id: '14-24', label: '代碼化/表格化排版優化', prompt: '編輯與優化：視覺優化。這段複雜的資金流向文字太難閱讀了。請幫我把它轉化為清晰的 Markdown 表格或時間軸格式，讓法官一目了然。', desc: '透過排版降低法官的認知負荷，增加勝訴機率。' },
-                { id: '14-25', label: '刪減 30% 冗長論述', prompt: '編輯與優化：瘦身計畫。這份書狀太過囉嗦了。請在絕對不遺漏任何一個法律爭點與關鍵證據的前提下，無情地將總字數砍掉 30%。', desc: '淬鍊出最濃縮的精華，不浪費法庭寶貴的時間。' }
+            c14_bonus_metrics: [
+                { id: '14-1', label: 'NPS 淨推薦值分析', prompt: '附屬指標：加入對 NPS (淨推薦值) 的探討，說明我們如何透過極致體驗，讓現有客戶願意自發性向同行推薦我們的服務。', desc: '展現產品具備強大口碑裂變與自然增長潛力。' },
+                { id: '14-2', label: 'ESG / 碳盤查計畫', prompt: '附屬指標：特別開闢段落，說明公司未來的 ESG 永續藍圖，包含預計導入的碳盤查機制、綠電採購比例。', desc: '迎合國際大型主權基金與退休基金的投資門檻。' },
+                { id: '14-3', label: '專利與商標全球佈局', prompt: '附屬指標：詳述我們在全球的智財權 (IP) 防禦策略，包含已取得的發明專利、商標，以及如何防範競品的迴避設計。', desc: '硬體與深科技新創必須展示的法務防禦工事。' },
+                { id: '14-4', label: '資安 ISO 認證藍圖', prompt: '附屬指標：強調我們已經或即將取得的 ISO 27001、SOC 2 等國際資安認證，消除大型企業客戶採購時的安全疑慮。', desc: 'B2B 軟體服務 (SaaS) 攻克大型企業客戶的必備敲門磚。' },
+                { id: '14-5', label: '員工認股權 (ESOP) 規劃', prompt: '附屬指標：展示健全的組織治理，說明公司已保留 10-15% 的期權池 (ESOP) 用於吸引並留住世界級的頂尖研發人才。', desc: '證明團隊有長遠的招募計畫與共享利潤的格局。' },
+                { id: '14-6', label: '在地法規特許取得進度', prompt: '附屬指標：鉅細靡遺地交代目前申請政府特許牌照、臨床試驗 (FDA) 或沙盒實驗的確切時程與過關機率。', desc: '消除投資人對高度監管行業最大的法規不確定性疑慮。' },
+                { id: '14-7', label: 'DAU/MAU 活躍度拆解', prompt: '附屬指標：深度拆解日活/月活數據，說明我們的「核心行為」是什麼，以及用戶達到「Aha Moment」的平均時間。', desc: '展現對用戶行為漏斗極度微觀的數據掌握力。' },
+                { id: '14-8', label: 'ARPU 客單價提升策略', prompt: '附屬指標：提出未來的 Up-sell 與 Cross-sell 戰術，說明如何透過解鎖進階功能，將現有客戶的 ARPU 提升至少 30%。', desc: '在不增加新客的狀況下，純靠現有客戶提升營收的戰略。' },
+                { id: '14-9', label: '供應鏈備援 (Dual Sourcing)', prompt: '附屬指標：詳述我們的第二/第三供應商備援計畫，證明有能力應對地緣政治、天災或單一工廠停工帶來的斷鏈風險。', desc: '硬體製造業必備，展現供應鏈管理的韌性 (Resilience)。' },
+                { id: '14-10', label: '客戶獲取渠道 ROI 比較', prompt: '附屬指標：攤開過往行銷帳本，比較 Google, FB, SEO 等不同渠道的轉換成本與 ROI，證明已找到最可擴張的增長引擎。', desc: '證明團隊已經找到了 Product-Market Fit 且懂得如何高效花錢。' },
+                { id: '14-11', label: '退貨與客訴率改善方案', prompt: '附屬指標：誠實列出目前的退貨率或客訴原因，並提出本輪募資將如何用於改善供應商質量或升級客服來降低此數字。', desc: '展現直面缺點的勇氣與務實解決問題的執行力。' },
+                { id: '14-12', label: '董事會席次與投票權設計', prompt: '附屬指標：明確提出本輪領投方可獲得的董事會席次、觀察員權利，以及特別股的否決權 (Veto Rights) 範圍。', desc: '進入 Term Sheet 階段前，雙方權力分配的預演。' },
+                { id: '14-13', label: '創辦人 Vesting 綁定條款', prompt: '附屬指標：主動提出創辦人團隊股權將採取 4 年期 Vesting 加上 1 年 Cliff 條款，保證團隊不會拿了錢就跑。', desc: '給予投資人最強烈的信心保證與利益綁定。' },
+                { id: '14-14', label: '市場教育成本評估', prompt: '附屬指標：務實評估我們需要花費多少時間與資金來「教育市場」，以及我們如何借力行業 KOL 來加速大眾認知。', desc: '針對太過前衛的創新產品，展現對市場推廣難度的客觀認知。' },
+                { id: '14-15', label: '次世代產品研發預告', prompt: '附屬指標：稍微透露實驗室中秘密研發的「下一代殺手級產品」，讓投資人對公司未來的第二條成長曲線充滿期待。', desc: '畫一個更大、更長遠的大餅，提升公司的長期想像空間與估值。' }
             ],
-            c15_global_rules: [
-                { id: '15-1', label: '【長篇深度書狀 5k+ 協議】', prompt: '【全域強制覆寫：長篇深度展開協議】：我需要一份極度詳盡、字數可達數千字的深度書狀或法律分析。1. 先建構出包含事實、爭點、法條與涵攝的「原子級大綱」。2. 確認後，針對每個大綱節點啟動「三層追問」式的無底洞探究。3. 拒絕所有空泛的形容詞，每一句都要有實質的法理增量與證據支撐。', desc: '強迫 AI 產出具備深度、長度與高度專業水準的完整長篇書狀。' },
-                { id: '15-2', label: '強制繁體中文 (台灣司法用語)', prompt: '【全域強制覆寫】：所有輸出的內容、書狀與分析，必須絕對使用符合「台灣司法實務慣例」的流暢繁體中文 (zh-TW)，嚴禁出現簡體字或中國大陸法語 (如：公安、法人代表、合同法，請正確使用：警察、法定代理人、民法)。', desc: '確保文件語氣自然、符合台灣法院閱讀習慣，不顯突兀。' },
-                { id: '15-3', label: '嚴禁 AI 幻覺 (法條打假)', prompt: '【全域強制覆寫】：這是一份涉及當事人權益的正式法律文件。絕對禁止 AI 自行捏造或腦補任何不存在的法條條號、判例字號或案情證據。如果遇到缺乏資料或知識盲區，請直接用紅字粗體標示「[此處缺乏資料，需進一步查證]」。', desc: '法律文件最忌諱造假，確保產出的內容具備絕對的誠信與準確度。' },
-                { id: '15-4', label: '提供 3 種訴訟策略推演', prompt: '【全域強制覆寫】：針對這個案件難題，請不要只給一個安全牌答案。必須同時產出「積極無罪/全面勝訴打法」、「退而求其次的減害/和解打法」與「認罪協商/停損打法」三種不同路線的沙盤推演供我與當事人評估。', desc: '提供多種選項，幫助律師全面評估各種訴訟發展路徑的風險與報酬。' },
-                { id: '15-5', label: '極限壓縮 500 字案情摘要', prompt: '【全域強制覆寫】：法官只有 1 分鐘的注意力。請將所有的推導過程隱藏，只將最致命、最具說服力的核心爭點與對我方有利的鐵證，極限濃縮在 500 字的摘要內，放在輸出最前方。', desc: '用於書狀最前方的「綜合辯護意旨」或快速勾起法官注意力的精華。' },
-                { id: '15-6', label: '強制 Markdown 表格總結', prompt: '【全域強制覆寫】：在所有長篇的證據分析或對手矛盾點羅列的段落最末端，必須強制附上一個高度濃縮的 Markdown 總結表格。表格必須包含 3 個以上的比較維度，讓法官一眼看懂雙方說法的差異。', desc: '透過視覺化表格，大幅提升複雜案情數據的易讀性與比較性。' },
-                { id: '15-7', label: '段落限 3 句話 (易讀性)', prompt: '【全域強制覆寫】：為了減輕法官翻閱卷宗的視覺疲勞，請確保輸出的文字「每一個段落絕對不能超過 3 句話」。強迫自己頻繁換行，製造大量視覺上的呼吸空間，絕對拒絕文字磚塊。', desc: '減輕閱讀負擔，確保法官有耐心看完整份書狀的每一項主張。' },
-                { id: '15-8', label: '加入 Emoji 視覺標籤 (分類用)', prompt: '【全域強制覆寫】：在適當的大標題、次標題與重點列點處，加入適當的 Emoji 符號 (如 ⚠️ 代表風險, 🛡️ 代表防禦, 📜 代表法條)，打破死板的文件格式，幫助快速視覺定位。', desc: '為內部 Memo 或給當事人的案件分析報告增添現代感與易讀性。' },
-                { id: '15-9', label: '使用第二人稱 (你/鈞院)', prompt: '【全域強制覆寫】：如果是給當事人的分析，請使用「你」；如果是草擬給法院的書狀，請全面使用「鈞院、庭上、原告、被告」等標準法庭稱謂，營造出正確的對話與訴訟情境。', desc: '確保文件語氣精準切換，符合不同目標受眾的期待。' },
-                { id: '15-10', label: '標註真實最高法院判決', prompt: '【全域強制覆寫】：在提出任何重要的法律見解或構成要件解釋時，必須在該句後方括號內「強制附上真實存在的台灣最高法院判例字號或大法庭裁定」來作為論述的權威背書。', desc: '讓 AI 的產出自帶法學權威感，大幅增強書狀的說服火力。' },
-                { id: '15-11', label: '反問我方訴訟最大盲點', prompt: '【全域強制覆寫】：在完美梳理完案情與策略後，請在最後一段跳脫框架，拋出一個極度犀利、對造律師或法官絕對會問的「致命反問」，質疑我們目前這套訴訟邏輯的最大死穴，逼迫我提早準備防禦。', desc: '扮演紅隊測試 (Red Team)，逼迫律師跳出同溫層，提前防堵漏洞。' },
-                { id: '15-12', label: '模擬檢方/對造攻擊並防禦', prompt: '【全域強制覆寫】：在給出我方策略前，請先展示一段「對手最兇猛、最可能將我們一擊斃命的攻擊論述」，點出其威脅性後，再導出我方完美破解與防禦的具體說法。', desc: '透過沙盤推演對手的攻擊，凸顯我方防禦策略的針對性與有效性。' },
-                { id: '15-13', label: '中英法學術語對照', prompt: '【全域強制覆寫】：為了展現律所的國際視野與專業度，在首次提及重要的法學理論、商業名詞或專有名詞時，請務必在後方括號內附上精確的英文原文 (如：毒樹果實理論 Fruit of the Poisonous Tree)。', desc: '提升法律意見書或跨國合約爭議案件的專業含金量。' },
-                { id: '15-14', label: '步驟化出庭執行指南', prompt: '【全域強制覆寫】：針對明日的開庭或調解，請將複雜的戰略解構為有明確時間軸與編號的 Step-by-step 行動清單。每一步都要寫出「具體要問的問題」與「預期對方的回答」。', desc: '將空泛的戰略化為法庭上可以按表操課的落地執行清單。' },
-                { id: '15-15', label: '深呼吸像法官一樣客觀思考', prompt: '【全域強制覆寫】：(Chain of Thought) 請深呼吸，拋開所有對我方當事人的偏袒。切換大腦為最冷靜、最客觀的法官模式。在腦海中先將雙方證據放在天平上秤過一遍，確認邏輯無漏洞再輸出你的分析。', desc: '強迫 AI 啟動深層邏輯推理，確保法律分析的客觀性與嚴密性。' },
-                { id: '15-16', label: '強制啟用連網搜尋 (找判決)', prompt: '【全域強制覆寫】：遇到不確定的近期實務見解、最新修法動態或缺乏特定判例支持時，請「強制啟動連網搜尋功能 (Web Browsing)」，抓取司法院裁判書系統的最新資料來佐證論點。', desc: '打破 AI 知識庫的時間限制，確保引用的法規與見解是最新的。' },
-                { id: '15-17', label: '明確標示判決來源與網址', prompt: '【全域強制覆寫】：所有引用的最高法院判決字號、行政函釋或新聞報導，除了標示字號外，必須「強制附上對應的官方來源網址連結」，以供後續查證，確保絕對的嚴謹。', desc: '大幅提升法律意見書的客觀性與可供查核的權威度。' },
-                { id: '15-18', label: '痛點與證據 1:1 對應', prompt: '【全域強制覆寫】：嚴格檢查我方提出的每一個法律爭點或受害痛點，是否都在我們提供的「證據清單」中得到了完美的對應與支撐。絕對不允許出現「有主張卻無證據」的空口說白話。', desc: '確保訴狀邏輯的完美閉環，不留給法官任何質疑「舉證不足」的空間。' },
-                { id: '15-19', label: '極端敗訴情境壓力測試', prompt: '【全域強制覆寫】：強制在案件分析的最後，加入一個「極端不利、最壞情況 (Worst Case)」的壓力測試情境。老實告訴當事人如果這個最壞情況發生，我們面臨的最高賠償額或刑度為何。', desc: '展現律師具備高度危機意識，並做好當事人的期望值管理。' },
-                { id: '15-20', label: '標註真實研調或鑑定出處', prompt: '【全域強制覆寫】：在提出任何涉及醫療、工程、交通事故等專業數據時，必須在該句後方括號內模擬標註權威機構的來源 (如：依據台大醫院法醫學研究所鑑定報告)。', desc: '讓 AI 的產出符合實務上高度依賴專家鑑定的格式習慣。' },
-                { id: '15-21', label: '【強制防呆】保護當事人個資', prompt: '【全域強制防呆】：在你輸出的所有文本中，請自動啟動遮蔽機制。將所有真實的人名、身分證字號、車牌號碼與詳細通訊地址，全部自動替換為「甲○○」、「A車」或「***」等代號。', desc: '保護客戶隱私，避免違反個資法與律師保密義務的鐵律。' },
-                { id: '15-22', label: '【強制遮蔽】隱藏真實金額/帳號', prompt: '【全域強制防呆】：在你輸出的所有文本中，請將具體的銀行帳號、信用卡號以及敏感的鉅額交易確切數字，全部替換為「末四碼 XXXX」或「約新台幣 X 百萬元」等模糊化處理。', desc: '防止敏感財務資訊在 AI 生成過程中被不當明碼顯示。' },
-                { id: '15-23', label: '輸出格式必須相容 Word', prompt: '【全域強制覆寫】：輸出的排版必須考慮到最終要複製貼上到 Microsoft Word 中作為正式書狀。請避免使用過於複雜、Word 無法解析的特殊程式碼排版或巢狀結構。', desc: '考量律師日常工作流程，減少二次排版美編的時間浪費。' },
-                { id: '15-24', label: '禁止說教，提供實質武器', prompt: '【全域強制覆寫】：我不需要你對當事人的行為進行道德說教或長篇大論的勸導。我是一名律師，我需要的是你直接遞給我能夠在法庭上用來殺敵、防禦的「實質法律武器與論述」。', desc: '禁止 AI 的聖母屬性，強迫其成為純粹的訴訟戰鬥工具。' },
-                { id: '15-25', label: '嚴格區分事實與推論', prompt: '【全域強制覆寫】：在你的輸出中，必須非常嚴格且明確地用不同的段落或標題，區分出哪些是「卷證上已記載的客觀事實 (Facts)」，哪些是「基於事實我們衍生的推論 (Arguments)」。不可混為一談。', desc: '寫出高水準、不被法官嫌棄「主觀臆測過多」的優質書狀基礎。' }
+            c15_global_constraints: [
+                { id: '15-1', label: '深度投資分析 5k+ 協議', prompt: '【全域限制】：這是一份給頂級 VC 的報告，字數必須極度詳盡。1. 建構涵蓋商業、市場、財務的原子級大綱。2. 針對每章節深挖底層邏輯與數字依據。3. 拒絕空泛形容詞，確保實質商業資訊增量。', desc: '強迫 AI 產出具備深度、長度與高度專業水準的完整長篇報告。' },
+                { id: '15-2', label: '強制繁體中文 (台灣商務語境)', prompt: '【全域限制】：所有企劃內容與財務術語，必須絕對使用符合台灣商界慣例的流暢繁體中文，嚴禁簡體字或大陸用語 (如：賦能、抓手、底層邏輯請適度替換)。', desc: '確保文件語氣自然、符合在地商業閱讀習慣，不顯突兀。' },
+                { id: '15-3', label: '嚴禁 AI 幻覺 (財報打假)', prompt: '【全域限制】：絕對禁止 AI 自行捏造不存在的營收數據、市佔率或法規。如果缺乏資料，請用紅字粗體標示「[此處需創辦人填入真實數據]」。', desc: '募資文件最忌諱造假，確保產出的內容具備絕對的誠信。' },
+                { id: '15-4', label: '提供 3 種戰略推演', prompt: '【全域限制】：請同時產出「保守防禦策略」、「高速燒錢換市佔策略」與「尋求大廠併購策略」三種不同路線的沙盤推演供我評估。', desc: '提供多種選項，幫助創辦人全面評估各種商業發展路徑。' },
+                { id: '15-5', label: '極限壓縮 500 字電梯簡報', prompt: '【全域限制】：投資人只有 1 分鐘的注意力。請將最致命、最具說服力的商業模式與財務亮點，極限濃縮在 500 字的 Elevator Pitch 講稿內。', desc: '用於路演開場或快速勾起投資人興趣的極短篇精華。' },
+                { id: '15-6', label: '強制 Markdown 表格總結', prompt: '【全域限制】：在競品分析或財務預測段落末端，強制附上高度濃縮的 Markdown 表格，包含 3 個以上比較維度，讓投資人一眼看懂差異。', desc: '透過視覺化表格，大幅提升複雜數據的易讀性與比較性。' },
+                { id: '15-7', label: '段落限 3 句話 (簡報易讀性)', prompt: '【全域限制】：為了方便後續製作 Pitch Deck，確保「每一個段落絕對不超過 3 句話」。頻繁換行製造視覺呼吸空間，拒絕文字磚塊。', desc: '減輕閱讀負擔，確保大老闆有耐心看完整份報告。' },
+                { id: '15-8', label: '加入 Emoji 視覺分隔', prompt: '【全域限制】：在適當的大標題、次標題與重點列點處，加入符合商業情境的 Emoji 符號 (如 🚀 💰 🛡️)，打破死板格式。', desc: '為冰冷的商業文件增添現代感與視覺層次。' },
+                { id: '15-9', label: '使用第二人稱 (你/貴公司)', prompt: '【全域限制】：全程使用第二人稱「你」或「貴公司」來稱呼閱讀者，營造資深商業顧問一對一向投資委員會匯報的沉浸感。', desc: '拉近距離，增強文字的對話感與說服力。' },
+                { id: '15-10', label: '反問創辦人致命盲點', prompt: '【全域限制】：在梳理完計畫書後，最後一段拋出一個極度犀利、VC 絕對會問的「致命反問」，質疑目前商業邏輯的最大死穴。', desc: '扮演紅隊測試 (Red Team)，逼迫創辦人提早準備防禦說詞。' },
+                { id: '15-11', label: '模擬翻車並給出最佳實踐', prompt: '【全域限制】：在給出商業建議前，先展示一段「新手最常犯的災難性募資錯誤」，點出為何會被 VC 秒退件後，再導出你的專業寫法。', desc: '透過對比反差，強烈凸顯 AI 給出建議的專業價值。' },
+                { id: '15-12', label: '中英專業術語對照', prompt: '【全域限制】：為展現團隊國際視野，首次提及重要財務指標或專有名詞時，務必在後方括號附上精確英文原文簡寫 (如：顧客獲取成本 CAC)。', desc: '提升企劃書的專業含金量與學術厚度。' },
+                { id: '15-13', label: '步驟化執行指南 (Step-by-step)', prompt: '【全域限制】：針對資金運用或 GTM 策略，解構為有明確時間軸與編號的 Step-by-step 執行指南。每一步需寫出「具體動作」與「預期 KPI」。', desc: '將空泛的戰略化為落地可執行的行動清單。' },
+                { id: '15-14', label: '深呼吸，像 CFO 一樣思考', prompt: '【全域限制】：(Chain of Thought) 深呼吸，切換為最冷血理性的 CFO 模式。先在腦海將資產負債表與現金流跑過一遍，確認邏輯無漏洞再輸出。', desc: '強迫 AI 啟動深層邏輯推理，確保財務數字的嚴密性。' },
+                { id: '15-15', label: '強制啟用連網搜尋 (Web Search)', prompt: '【全域限制】：遇到缺乏最新市場數據或競品動態時，請強制啟動連網搜尋功能 (Web Browsing)，抓取最新資料來佐證論點。', desc: '打破 AI 知識庫的時間限制，確保報告擁有最新鮮的市場情報。' },
+                { id: '15-16', label: '圖表化建議與視覺指引', prompt: '【全域限制】：在文字敘述旁，主動用括號加上 (建議此處搭配圓餅圖/趨勢圖) 等視覺化指引，方便後續設計師排版。', desc: '為後續的 Pitch Deck 簡報設計提供直覺的視覺轉換建議。' },
+                { id: '15-17', label: '痛點與解法 1:1 對應', prompt: '【全域限制】：嚴格檢查提出的每一個市場痛點，是否都在我們的解決方案中得到了完美的對應與解決，不允許有遺漏或脫節。', desc: '確保商業邏輯的閉環，不留任何被質疑「文不對題」的空間。' },
+                { id: '15-18', label: '極端悲觀情境壓力測試', prompt: '【全域限制】：強制在財務預測與市場估算中，加入一個「極度悲觀」的壓力測試情境，向投資人展現最壞情況下的生存計畫。', desc: '展現創辦人具備高度危機意識與風險控管能力。' },
+                { id: '15-19', label: '標註真實研調出處 (Mock)', prompt: '【全域限制】：在提出任何產業 CAGR 或市場規模時，必須在該句後方括號內模擬標註權威研調機構的來源 (如：依據 Gartner 2023 報告)。', desc: '讓 AI 的產出自帶權威感，即便數據是概估，格式也完全符合標準。' },
+                { id: '15-20', label: '強制標註出處與網址', prompt: '【全域限制】：在提出任何產業 CAGR 或市場規模時，必須在該句後方括號內模擬標註權威研調機構的來源，並「強制附上對應的官方報告網址連結」以大幅增加權威性 (如：依據 Gartner 2023 報告，https://www.gartner.com/...)。', desc: '讓 AI 的產出自帶權威感，附上報告網址，即使數據是概估，格式也完全符合頂尖顧問標準。' }
             ]
         };
 
         // --- Application State ---
+        // 🌟 已全面將需要多選的類別預設為空陣列 []
         let selections = {
             c1: null, 
             c2: null, 
@@ -515,12 +370,12 @@
             c5: [], 
             c6: [], 
             c7: [], 
-            c8: null, 
-            c9: null, 
+            c8: [], 
+            c9: [], 
             c10: [],
-            c11: [], 
+            c11: null, 
             c12: [], 
-            c13: null, 
+            c13: [], 
             c14: [], 
             c15: []
         };
@@ -540,25 +395,25 @@
             let promptParts = [];
             
             if (title.trim()) {
-                promptParts.push(`<case_context>\n案件名稱與核心目標：${title.trim()}\n</case_context>\n`);
+                promptParts.push(`<project_context>\n專案名稱與核心目標：${title.trim()}\n</project_context>\n`);
             }
 
             const groupsMap = [
-                { stateKey: "c1", xml: "legal_expert_role", isMulti: false },
-                { stateKey: "c2", xml: "case_type", isMulti: false },
-                { stateKey: "c3", xml: "core_tasks", isMulti: true },
-                { stateKey: "c4", xml: "legal_issues_focus", isMulti: true },
-                { stateKey: "c5", xml: "evidence_types", isMulti: true },
-                { stateKey: "c6", xml: "reasoning_models", isMulti: true },
-                { stateKey: "c7", xml: "litigation_strategies", isMulti: true },
-                { stateKey: "c8", xml: "target_audience", isMulti: false },
-                { stateKey: "c9", xml: "communication_tone", isMulti: false },
-                { stateKey: "c10", xml: "output_formats", isMulti: true },
-                { stateKey: "c11", xml: "damages_and_sentencing", isMulti: true },
-                { stateKey: "c12", xml: "defenses_and_exemptions", isMulti: true },
-                { stateKey: "c13", xml: "procedural_stage", isMulti: false },
-                { stateKey: "c14", xml: "editing_and_qa", isMulti: true },
-                { stateKey: "c15", xml: "global_rules", isMulti: true }
+                { stateKey: "c1", xml: "plan_direction", isMulti: false },
+                { stateKey: "c2", xml: "writing_style", isMulti: false },
+                { stateKey: "c3", xml: "target_investor", isMulti: true },
+                { stateKey: "c4", xml: "core_section_focus", isMulti: true },
+                { stateKey: "c5", xml: "business_model", isMulti: true },
+                { stateKey: "c6", xml: "financial_metrics", isMulti: true },
+                { stateKey: "c7", xml: "competitive_moat", isMulti: true },
+                { stateKey: "c8", xml: "risk_and_exit", isMulti: true },
+                { stateKey: "c9", xml: "growth_strategy", isMulti: true },
+                { stateKey: "c10", xml: "market_analysis_model", isMulti: true },
+                { stateKey: "c11", xml: "presentation_format", isMulti: false },
+                { stateKey: "c12", xml: "persuasion_tactics", isMulti: true },
+                { stateKey: "c13", xml: "editing_and_proofing", isMulti: true },
+                { stateKey: "c14", xml: "bonus_metrics", isMulti: true },
+                { stateKey: "c15", xml: "global_constraints", isMulti: true }
             ];
 
             groupsMap.forEach(g => {
@@ -578,7 +433,7 @@
             });
             
             if (customNotes && customNotes.trim()) {
-                promptParts.push(`<evidences_and_facts>\n${customNotes.trim()}\n</evidences_and_facts>\n`);
+                promptParts.push(`<business_data_and_drafts>\n${customNotes.trim()}\n</business_data_and_drafts>\n`);
             }
 
             promptOutput.textContent = promptParts.join('\n').trim();
@@ -587,22 +442,23 @@
         const renderSelections = () => {
             selectionGroupsContainer.innerHTML = '';
             
+            // 定義哪些類別可以複選
             const groupsConfig = [
-                { label: "1. 法律專家視角 / 代理身分", dataKey: "c1_roles", stateKey: "c1", isMulti: false, icon: "scale" },
-                { label: "2. 案件類型 / 專業領域", dataKey: "c2_case_types", stateKey: "c2", isMulti: false, icon: "briefcase" },
-                { label: "3. 核心任務 / 處理目標", dataKey: "c3_core_tasks", stateKey: "c3", isMulti: true, icon: "target" },
-                { label: "4. 爭點聚焦 / 法律分析", dataKey: "c4_analysis_focus", stateKey: "c4", isMulti: true, icon: "search" },
-                { label: "5. 證據與卷宗類型", dataKey: "c5_evidence_types", stateKey: "c5", isMulti: true, icon: "file-search" },
-                { label: "6. 法律推理與論證模型", dataKey: "c6_reasoning_models", stateKey: "c6", isMulti: true, icon: "brain" },
-                { label: "7. 訴訟策略 / 攻防手段", dataKey: "c7_strategies", stateKey: "c7", isMulti: true, icon: "swords" },
-                { label: "8. 目標受眾 / 溝通對象", dataKey: "c8_audiences", stateKey: "c8", isMulti: false, icon: "users" },
-                { label: "9. 語氣與談判姿態", dataKey: "c9_tones", stateKey: "c9", isMulti: false, icon: "mic" },
-                { label: "10. 撰寫書狀 / 輸出格式", dataKey: "c10_formats", stateKey: "c10", isMulti: true, icon: "file-text" },
-                { label: "11. 損害賠償 / 量刑因子", dataKey: "c11_damages_sentencing", stateKey: "c11", isMulti: true, icon: "calculator" },
-                { label: "12. 阻卻違法 / 免責事由", dataKey: "c12_defenses", stateKey: "c12", isMulti: true, icon: "shield" },
-                { label: "13. 程序與救濟階段", dataKey: "c13_procedural_stages", stateKey: "c13", isMulti: false, icon: "git-commit" },
-                { label: "14. 編輯潤飾 / 檢核重點", dataKey: "c14_editing_qa", stateKey: "c14", isMulti: true, icon: "scissors" },
-                { label: "15. 全域限制與防呆規則 (含連網/長文)", dataKey: "c15_global_rules", stateKey: "c15", isMulti: true, icon: "alert-octagon" }
+                { label: "1. 計畫方向與融資階段", dataKey: "c1_plan_types", stateKey: "c1", isMulti: false, icon: "compass" },
+                { label: "2. 撰寫風格與顧問人設", dataKey: "c2_writing_styles", stateKey: "c2", isMulti: false, icon: "user-tie" },
+                { label: "3. 目標投資人與受眾", dataKey: "c3_audiences", stateKey: "c3", isMulti: true, icon: "users" },
+                { label: "4. 企劃書核心章節聚焦", dataKey: "c4_core_sections", stateKey: "c4", isMulti: true, icon: "file-text" },
+                { label: "5. 商業模式與變現機制", dataKey: "c5_business_models", stateKey: "c5", isMulti: true, icon: "gem" },
+                { label: "6. 核心財務與營運指標", dataKey: "c6_financial_metrics", stateKey: "c6", isMulti: true, icon: "line-chart" },
+                { label: "7. 競爭優勢與護城河", dataKey: "c7_competitive_advantages", stateKey: "c7", isMulti: true, icon: "castle" },
+                { label: "8. 風險控管與退場機制", dataKey: "c8_risk_management", stateKey: "c8", isMulti: true, icon: "shield-alert" },
+                { label: "9. 行銷擴張與增長策略", dataKey: "c9_marketing_growth", stateKey: "c9", isMulti: true, icon: "rocket" },
+                { label: "10. 市場分析與框架模型", dataKey: "c10_market_analysis", stateKey: "c10", isMulti: true, icon: "pie-chart" },
+                { label: "11. 輸出格式與排版設計", dataKey: "c11_presentation_formats", stateKey: "c11", isMulti: false, icon: "layout-template" },
+                { label: "12. 說服技巧與心理學", dataKey: "c12_persuasion_tactics", stateKey: "c12", isMulti: true, icon: "brain-circuit" },
+                { label: "13. 編輯抓漏與邏輯優化", dataKey: "c13_editing_focus", stateKey: "c13", isMulti: true, icon: "scissors" },
+                { label: "14. 進階亮點與附屬指標", dataKey: "c14_bonus_metrics", stateKey: "c14", isMulti: true, icon: "star" },
+                { label: "15. 全域限制與防呆規則 (含連網搜尋)", dataKey: "c15_global_constraints", stateKey: "c15", isMulti: true, icon: "alert-octagon" }
             ];
 
             groupsConfig.forEach(group => {
@@ -610,12 +466,12 @@
                 groupEl.className = 'shrink-0';
                 
                 const titleEl = document.createElement('h3');
-                titleEl.className = 'text-[11px] font-bold text-blue-900 tracking-wider mb-3 flex items-center gap-1.5 category-title uppercase font-legal';
-                titleEl.innerHTML = `<i data-lucide="${group.icon}" class="w-3.5 h-3.5 text-blue-600"></i> ${group.label} ${group.isMulti ? '<span class="text-blue-500 normal-case ml-1 font-normal opacity-80 text-[10px] bg-blue-50 px-1 rounded">(可複選)</span>' : ''}`;
+                titleEl.className = 'text-[14px] font-bold text-emerald-900 tracking-wider mb-3 flex items-center gap-1.5 category-title uppercase font-business';
+                titleEl.innerHTML = `<i data-lucide="${group.icon}" class="w-4 h-4 text-emerald-600"></i> ${group.label} ${group.isMulti ? '<span class="text-emerald-500 normal-case ml-1 font-normal opacity-80 text-[12px] bg-emerald-50 px-1 rounded">(可複選)</span>' : ''}`;
                 groupEl.appendChild(titleEl);
 
                 const grid = document.createElement('div');
-                grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-1.5 w-full';
+                grid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 xl:grid-cols-4 gap-2 w-full';
 
                 INITIAL_CONFIG[group.dataKey].forEach(opt => {
                     const btn = document.createElement('button');
@@ -627,8 +483,8 @@
                         isActive = selections[group.stateKey]?.id === opt.id;
                     }
 
-                    btn.className = `selection-btn group relative flex flex-col items-center justify-center py-2.5 px-1.5 rounded-lg transition-all text-[11px] text-center border shrink-0 leading-tight font-legal ${
-                        isActive ? 'active shadow-sm' : 'border-slate-200 bg-white text-slate-500 hover:border-blue-400 hover:bg-blue-50/50 hover:text-blue-700'
+                    btn.className = `selection-btn group relative flex flex-col items-center justify-center py-3 px-2 rounded-lg transition-all text-[13px] sm:text-sm text-center border shrink-0 leading-tight font-business ${
+                        isActive ? 'active shadow-sm' : 'border-slate-200 bg-white text-slate-500 hover:border-emerald-400 hover:bg-emerald-50/50 hover:text-emerald-700'
                     }`;
                     
                     btn.innerHTML = `<span class="truncate w-full px-0.5">${opt.label}</span>`;
@@ -666,27 +522,27 @@
             document.body.removeChild(el);
             
             const originalText = copyBtn.innerHTML;
-            copyBtn.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5"></i> Copied !';
-            copyBtn.classList.replace('bg-blue-600', 'bg-emerald-600');
-            copyBtn.classList.replace('hover:bg-blue-500', 'hover:bg-emerald-500');
+            copyBtn.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Copied !';
+            copyBtn.classList.replace('bg-emerald-600', 'bg-teal-600');
+            copyBtn.classList.replace('hover:bg-emerald-500', 'hover:bg-teal-500');
             lucide.createIcons();
             
             setTimeout(() => {
                 copyBtn.innerHTML = originalText;
-                copyBtn.classList.replace('bg-emerald-600', 'bg-blue-600');
-                copyBtn.classList.replace('hover:bg-emerald-500', 'hover:bg-blue-500');
+                copyBtn.classList.replace('bg-teal-600', 'bg-emerald-600');
+                copyBtn.classList.replace('hover:bg-teal-500', 'hover:bg-emerald-500');
                 lucide.createIcons();
             }, 2000);
         };
 
         resetAllBtn.onclick = () => {
-            if(confirm('確定要清除所有法律提示詞設定嗎？')) {
+            if(confirm('確定要清除所有商業募資設定嗎？')) {
                 title = '';
                 customNotes = '';
                 selections = {
                     c1: null, c2: null, c3: [], c4: [], c5: [], 
-                    c6: [], c7: [], c8: null, c9: null, c10: [],
-                    c11: [], c12: [], c13: null, c14: [], c15: []
+                    c6: [], c7: [], c8: [], c9: [], c10: [],
+                    c11: null, c12: [], c13: [], c14: [], c15: []
                 };
                 titleInput.value = '';
                 customNotesInput.value = '';
